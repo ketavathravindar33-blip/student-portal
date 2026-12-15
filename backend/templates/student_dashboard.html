@@ -5,116 +5,110 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+
     <title>Student Dashboard</title>
 
-    <style>/* General Reset */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-/* Body */
-body {
-    font-family: Arial, sans-serif;
-    background: #f0f4f8;
-    min-height: 100vh;
-    color: #333;
-}
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f4f8;
+            min-height: 100vh;
+            color: #333;
+        }
 
-/* Dashboard Container */
-.dashboard-container {
-    max-width: 1100px;
-    margin: 50px auto;
-    padding: 30px;
-    text-align: center;
-}
+        .dashboard-container {
+            max-width: 1100px;
+            margin: 50px auto;
+            padding: 30px;
+            text-align: center;
+        }
 
-/* Main Heading */
-.dashboard-container h1 {
-    color: #2563eb;
-    margin-bottom: 20px;
-    font-size: 32px;
-}
+        .dashboard-container h1 {
+            color: #2563eb;
+            margin-bottom: 20px;
+            font-size: 32px;
+        }
 
-/* Welcome Heading */
-.dashboard-container h2 {
-    margin-bottom: 12px;
-    color: #333;
-}
+        .dashboard-container h2 {
+            margin-bottom: 12px;
+            color: #333;
+        }
 
-/* Description */
-.dashboard-container > p {
-    color: #666;
-    margin-bottom: 35px;
-}
+        .dashboard-container > p {
+            color: #666;
+            margin-bottom: 35px;
+        }
 
-/* Dashboard Cards */
-.dashboard-cards {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 25px;
-    margin: 30px 0;
-}
+        .dashboard-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin: 30px 0;
+        }
 
-/* Individual Card */
-.card {
-    background: white;
-    padding: 35px 20px;
-    border-radius: 12px;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
-    transition: 0.3s;
-    cursor: pointer;
-}
+        .card {
+            background: white;
+            padding: 35px 20px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: 0.3s;
+            cursor: pointer;
+        }
 
-/* Card Hover */
-.card:hover {
-    transform: translateY(-7px);
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
-}
+        .card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
 
-/* Card Heading */
-.card h3 {
-    color: #2563eb;
-    margin-bottom: 15px;
-    font-size: 21px;
-}
+        .card h3 {
+            color: #2563eb;
+            margin-bottom: 15px;
+            font-size: 21px;
+        }
 
-/* Card Description */
-.card p {
-    color: #666;
-    line-height: 1.6;
-}
+        .card p {
+            color: #666;
+            line-height: 1.6;
+        }
 
-/* Logout Button */
-#logoutBtn {
-    padding: 12px 35px;
-    background: #dc2626;
-    color: white;
-    border: none;
-    border-radius: 7px;
-    font-size: 16px;
-    cursor: pointer;
-    transition: 0.3s;
-}
+        #logoutBtn {
+            padding: 12px 35px;
+            background: #dc2626;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
 
-#logoutBtn:hover {
-    background: #b91c1c;
-}
+        #logoutBtn:hover {
+            background: #b91c1c;
+        }
 
-/* Responsive Design */
-@media (max-width: 768px) {
+        #logoutBtn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
 
-    .dashboard-container {
-        margin: 20px auto;
-        padding: 20px;
-    }
+        @media (max-width: 768px) {
+            .dashboard-container {
+                margin: 20px auto;
+                padding: 20px;
+            }
 
-    .dashboard-cards {
-        grid-template-columns: 1fr;
-    }
-
-}</style>
+            .dashboard-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </head>
 
 <body>
@@ -129,11 +123,9 @@ body {
 
         <div class="dashboard-cards">
 
-            <div class="card" onclick="location.href='btech.html'">
-            
+            <div class="card" onclick="location.href='/btech'">
                 <h3>Study Materials</h3>
                 <p>Access your available study materials.</p>
-                
             </div>
 
             <div class="card">
@@ -148,42 +140,55 @@ body {
 
         </div>
 
-        <button id="logoutBtn">Logout</button>
+        <button id="logoutBtn" type="button">Logout</button>
 
     </div>
 
     <script>
-// Logout functionality
-document.getElementById("logoutBtn").addEventListener("click", async function () {
+        // Logout functionality
+        document.getElementById("logoutBtn").addEventListener("click", async function () {
 
-    try {
-        const response = await fetch("/api/logout", {
-            method: "POST",
-            credentials: "same-origin",
-            headers: {
-                "Content-Type": "application/json"
+            const logoutBtn = this;
+            logoutBtn.disabled = true;
+            logoutBtn.textContent = "Logging out...";
+
+            try {
+
+                const csrfToken = document
+                    .querySelector('meta[name="csrf-token"]')
+                    .getAttribute("content");
+
+                const response = await fetch("/api/logout", {
+                    method: "POST",
+                    credentials: "same-origin",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "X-CSRFToken": csrfToken
+                    }
+                });
+
+                const result = await response.json();
+
+                if (response.ok && result.success) {
+                    window.location.href = "/login";
+                } else {
+                    alert(result.message || "Logout failed. Please try again.");
+                    logoutBtn.disabled = false;
+                    logoutBtn.textContent = "Logout";
+                }
+
+            } catch (error) {
+
+                console.error("Logout error:", error);
+
+                alert("Unable to logout. Please try again.");
+
+                logoutBtn.disabled = false;
+                logoutBtn.textContent = "Logout";
             }
+
         });
-
-        if (response.ok) {
-            window.location.href = "/login";
-        } else {
-            alert("Logout failed. Please try again.");
-        }
-
-    } catch (error) {
-        console.error("Logout error:", error);
-        alert("Unable to connect to the server.");
-    }
-
-});
-
-
-// Study Materials navigation
-document.querySelector(".card").addEventListener("click", function () {
-    window.location.href = "/btech";
-});
-</script>
+    </script>
 
 </body>
 </html>
