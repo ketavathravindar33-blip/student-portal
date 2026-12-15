@@ -1,6 +1,8 @@
 from flask import Blueprint, request, jsonify, session
-from database import get_connection
+
+from database import get_supabase_client
 from auth import admin_required, login_required
+
 from cloud_storage import upload_file, get_file_url
 from werkzeug.utils import secure_filename
 
@@ -55,50 +57,45 @@ def upload_material():
 
     original_filename = secure_filename(file.filename)
 
-    conn = None
+    file_path = None
 
     try:
 
+        supabase = get_supabase_client()
+
+        # Upload PDF to Supabase Storage
         file_path = upload_file(file, "notes")
 
-        conn = get_connection()
-        cursor = conn.cursor()
-
-        cursor.execute("""
-            INSERT INTO StudyMaterials
-            (title, description, filename, stored_filename, uploaded_by)
-            VALUES (?, ?, ?, ?, ?)
-        """, (
-            title,
-            description,
-            original_filename,
-            file_path,
-            session["user_id"]
-        ))
-
-        conn.commit()
+        # Save material details in Supabase database
+        result = supabase.table("studymaterials").insert({
+            "title": title,
+            "description": description,
+            "filename": original_filename,
+            "stored_filename": file_path,
+            "uploaded_by": session["user_id"]
+        }).execute()
 
         return jsonify({
             "message": "Study material uploaded successfully!",
             "filename": original_filename,
-            "cloud_path": file_path
+            "cloud_path": file_path,
+            "material_id": result.data[0]["material_id"]
         }), 201
 
     except Exception as e:
 
         print("UPLOAD ERROR:", repr(e))
 
-        if conn:
-            conn.rollback()
+        # If database insertion fails, remove uploaded file
+        if file_path:
+            try:
+                supabase.storage.from_("notes").remove([file_path])
+            except Exception as cleanup_error:
+                print("STORAGE CLEANUP ERROR:", repr(cleanup_error))
 
         return jsonify({
             "message": "Unable to upload study material"
         }), 500
-
-    finally:
-
-        if conn:
-            conn.close()
 
 
 # -------------------------
@@ -114,49 +111,34 @@ def get_study_materials():
             "message": "Student access only"
         }), 403
 
-    conn = None
-
     try:
 
-        conn = get_connection()
-        cursor = conn.cursor()
+        supabase = get_supabase_client()
 
-        cursor.execute("""
-            SELECT
-                material_id,
-                title,
-                description,
-                filename,
-                stored_filename,
-                uploaded_at
-            FROM StudyMaterials
-            ORDER BY uploaded_at DESC
-        """)
-
-        materials = cursor.fetchall()
+        result = (
+            supabase.table("studymaterials")
+            .select(
+                "material_id, title, description, filename, stored_filename, uploaded_at"
+            )
+            .order("uploaded_at", desc=True)
+            .execute()
+        )
 
         material_list = []
 
-        for material in materials:
+        for material in result.data:
 
-            cloud_path = material.stored_filename
+            cloud_path = material["stored_filename"]
 
             signed_url = get_file_url(cloud_path)
 
             material_list.append({
-
-                "material_id": material.material_id,
-
-                "title": material.title,
-
-                "description": material.description,
-
-                "filename": material.filename,
-
+                "material_id": material["material_id"],
+                "title": material["title"],
+                "description": material["description"],
+                "filename": material["filename"],
                 "download_url": signed_url,
-
-                "uploaded_at": str(material.uploaded_at)
-
+                "uploaded_at": str(material["uploaded_at"])
             })
 
         return jsonify({
@@ -171,11 +153,6 @@ def get_study_materials():
             "message": "Unable to retrieve study materials"
         }), 500
 
-    finally:
-
-        if conn:
-            conn.close()
-
 
 # -------------------------
 # ADMIN DELETE MATERIAL
@@ -188,32 +165,42 @@ def get_study_materials():
 @admin_required
 def delete_material(material_id):
 
-    conn = None
-
     try:
 
-        conn = get_connection()
-        cursor = conn.cursor()
+        supabase = get_supabase_client()
 
-        cursor.execute("""
-            SELECT stored_filename
-            FROM StudyMaterials
-            WHERE material_id = ?
-        """, (material_id,))
+        # Find material
+        result = (
+            supabase.table("studymaterials")
+            .select("material_id, stored_filename")
+            .eq("material_id", material_id)
+            .limit(1)
+            .execute()
+        )
 
-        material = cursor.fetchone()
-
-        if material is None:
+        if not result.data:
             return jsonify({
                 "message": "Study material not found"
             }), 404
 
-        cursor.execute("""
-            DELETE FROM StudyMaterials
-            WHERE material_id = ?
-        """, (material_id,))
+        material = result.data[0]
+        cloud_path = material["stored_filename"]
 
-        conn.commit()
+        # Delete database record first
+        supabase.table("studymaterials") \
+            .delete() \
+            .eq("material_id", material_id) \
+            .execute()
+
+        # Delete PDF from Supabase Storage
+        try:
+            supabase.storage.from_("notes").remove([cloud_path])
+        except Exception as storage_error:
+            print("STORAGE DELETE ERROR:", repr(storage_error))
+
+            return jsonify({
+                "message": "Database record deleted, but cloud file deletion failed"
+            }), 500
 
         return jsonify({
             "message": "Study material deleted successfully"
@@ -223,17 +210,9 @@ def delete_material(material_id):
 
         print("DELETE ERROR:", repr(e))
 
-        if conn:
-            conn.rollback()
-
         return jsonify({
             "message": "Unable to delete study material"
         }), 500
-
-    finally:
-
-        if conn:
-            conn.close()
 
 
 # -------------------------
@@ -257,33 +236,25 @@ def update_material(material_id):
             "message": "Material title is required"
         }), 400
 
-    conn = None
-
     try:
 
-        conn = get_connection()
-        cursor = conn.cursor()
+        supabase = get_supabase_client()
 
-        cursor.execute("""
-            SELECT material_id
-            FROM StudyMaterials
-            WHERE material_id = ?
-        """, (material_id,))
+        result = (
+            supabase.table("studymaterials")
+            .update({
+                "title": title,
+                "description": description
+            })
+            .eq("material_id", material_id)
+            .select("material_id")
+            .execute()
+        )
 
-        material = cursor.fetchone()
-
-        if material is None:
+        if not result.data:
             return jsonify({
                 "message": "Study material not found"
             }), 404
-
-        cursor.execute("""
-            UPDATE StudyMaterials
-            SET title = ?, description = ?
-            WHERE material_id = ?
-        """, (title, description, material_id))
-
-        conn.commit()
 
         return jsonify({
             "message": "Study material updated successfully"
@@ -293,14 +264,6 @@ def update_material(material_id):
 
         print("UPDATE ERROR:", repr(e))
 
-        if conn:
-            conn.rollback()
-
         return jsonify({
             "message": "Unable to update study material"
         }), 500
-
-    finally:
-
-        if conn:
-            conn.close()

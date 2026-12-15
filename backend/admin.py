@@ -6,7 +6,7 @@ from flask import (
     render_template
 )
 
-from database import get_connection
+from database import get_supabase_client
 from auth import admin_required
 
 
@@ -50,48 +50,28 @@ def admin_dashboard_page():
 @admin_required
 def get_all_students():
 
-    conn = None
-
     try:
 
-        conn = get_connection()
-        cursor = conn.cursor()
+        supabase = get_supabase_client()
 
-        cursor.execute("""
-            SELECT user_id, username, email, role
-            FROM Users
-            WHERE role = 'student'
-        """)
-
-        students = cursor.fetchall()
-
-        student_list = []
-
-        for student in students:
-
-            student_list.append({
-                "user_id": student.user_id,
-                "username": student.username,
-                "email": student.email,
-                "role": student.role
-            })
+        result = (
+            supabase.table("users")
+            .select("user_id, username, email, role")
+            .eq("role", "student")
+            .execute()
+        )
 
         return jsonify({
-            "students": student_list
+            "students": result.data
         }), 200
 
     except Exception as e:
 
-        print("DATABASE ERROR:", repr(e))
+        print("SUPABASE ERROR:", repr(e))
 
         return jsonify({
             "message": "Unable to retrieve students"
         }), 500
-
-    finally:
-
-        if conn:
-            conn.close()
 
 
 # =====================================
@@ -105,48 +85,36 @@ def get_all_students():
 @admin_required
 def get_student(user_id):
 
-    conn = None
-
     try:
 
-        conn = get_connection()
-        cursor = conn.cursor()
+        supabase = get_supabase_client()
 
-        cursor.execute("""
-            SELECT user_id, username, email, role
-            FROM Users
-            WHERE user_id = ? AND role = 'student'
-        """, (user_id,))
+        result = (
+            supabase.table("users")
+            .select("user_id, username, email, role")
+            .eq("user_id", user_id)
+            .eq("role", "student")
+            .limit(1)
+            .execute()
+        )
 
-        student = cursor.fetchone()
-
-        if student is None:
+        if not result.data:
 
             return jsonify({
                 "message": "Student not found"
             }), 404
 
         return jsonify({
-            "student": {
-                "user_id": student.user_id,
-                "username": student.username,
-                "email": student.email,
-                "role": student.role
-            }
+            "student": result.data[0]
         }), 200
 
     except Exception as e:
 
-        print("DATABASE ERROR:", repr(e))
+        print("SUPABASE ERROR:", repr(e))
 
         return jsonify({
             "message": "Unable to retrieve student"
         }), 500
-
-    finally:
-
-        if conn:
-            conn.close()
 
 
 # =====================================
@@ -171,26 +139,27 @@ def update_student(user_id):
             "message": "Username and email are required"
         }), 400
 
-    conn = None
-
     try:
 
-        conn = get_connection()
-        cursor = conn.cursor()
+        supabase = get_supabase_client()
 
-        cursor.execute("""
-            UPDATE Users
-            SET username = ?, email = ?
-            WHERE user_id = ? AND role = 'student'
-        """, (username, email, user_id))
+        result = (
+            supabase.table("users")
+            .update({
+                "username": username,
+                "email": email
+            })
+            .eq("user_id", user_id)
+            .eq("role", "student")
+            .select("user_id")
+            .execute()
+        )
 
-        if cursor.rowcount == 0:
+        if not result.data:
 
             return jsonify({
                 "message": "Student not found"
             }), 404
-
-        conn.commit()
 
         return jsonify({
             "message": "Student updated successfully"
@@ -198,19 +167,11 @@ def update_student(user_id):
 
     except Exception as e:
 
-        print("DATABASE ERROR:", repr(e))
-
-        if conn:
-            conn.rollback()
+        print("SUPABASE ERROR:", repr(e))
 
         return jsonify({
-            "message": "Unable to update student"
+            "message": "Unable to update student. Check whether the email already exists."
         }), 500
-
-    finally:
-
-        if conn:
-            conn.close()
 
 
 # =====================================
@@ -224,25 +185,24 @@ def update_student(user_id):
 @admin_required
 def delete_student(user_id):
 
-    conn = None
-
     try:
 
-        conn = get_connection()
-        cursor = conn.cursor()
+        supabase = get_supabase_client()
 
-        cursor.execute("""
-            DELETE FROM Users
-            WHERE user_id = ? AND role = 'student'
-        """, (user_id,))
+        result = (
+            supabase.table("users")
+            .delete()
+            .eq("user_id", user_id)
+            .eq("role", "student")
+            .select("user_id")
+            .execute()
+        )
 
-        if cursor.rowcount == 0:
+        if not result.data:
 
             return jsonify({
                 "message": "Student not found"
             }), 404
-
-        conn.commit()
 
         return jsonify({
             "message": "Student deleted successfully"
@@ -250,19 +210,11 @@ def delete_student(user_id):
 
     except Exception as e:
 
-        print("DATABASE ERROR:", repr(e))
-
-        if conn:
-            conn.rollback()
+        print("SUPABASE ERROR:", repr(e))
 
         return jsonify({
-            "message": "Unable to delete student"
+            "message": "Unable to delete student. Related study records may exist."
         }), 500
-
-    finally:
-
-        if conn:
-            conn.close()
 
 
 # =====================================
@@ -276,20 +228,18 @@ def delete_student(user_id):
 @admin_required
 def admin_statistics():
 
-    conn = None
-
     try:
 
-        conn = get_connection()
-        cursor = conn.cursor()
+        supabase = get_supabase_client()
 
-        cursor.execute("""
-            SELECT COUNT(*)
-            FROM Users
-            WHERE role = 'student'
-        """)
+        result = (
+            supabase.table("users")
+            .select("user_id", count="exact", head=True)
+            .eq("role", "student")
+            .execute()
+        )
 
-        total_students = cursor.fetchone()[0]
+        total_students = result.count or 0
 
         return jsonify({
             "total_students": total_students
@@ -297,13 +247,8 @@ def admin_statistics():
 
     except Exception as e:
 
-        print("DATABASE ERROR:", repr(e))
+        print("SUPABASE ERROR:", repr(e))
 
         return jsonify({
             "message": "Unable to retrieve statistics"
         }), 500
-
-    finally:
-
-        if conn:
-            conn.close()

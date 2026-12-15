@@ -2,6 +2,7 @@
 set -e
 
 apt-get update
+
 apt-get install -y curl gnupg unixodbc unixodbc-dev
 
 curl -sSL https://packages.microsoft.com/keys/microsoft.asc \

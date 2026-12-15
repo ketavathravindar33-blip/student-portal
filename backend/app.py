@@ -6,8 +6,14 @@ from dotenv import load_dotenv
 from flask import Flask, render_template
 from flask_wtf.csrf import CSRFProtect
 
-# Load environment variables
-load_dotenv()
+
+# -------------------------
+# ENVIRONMENT CONFIGURATION
+# -------------------------
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+load_dotenv(os.path.join(BASE_DIR, ".env"))
 
 
 # -------------------------
@@ -16,11 +22,14 @@ load_dotenv()
 
 app = Flask(__name__)
 
+
 # Secret key
 app.config["SECRET_KEY"] = os.getenv("SECRET_KEY")
 
 if not app.config["SECRET_KEY"]:
-    raise RuntimeError("SECRET_KEY is missing from environment variables")
+    raise RuntimeError(
+        "SECRET_KEY is missing from environment variables"
+    )
 
 
 # -------------------------
@@ -46,7 +55,7 @@ app.permanent_session_lifetime = timedelta(minutes=30)
 # -------------------------
 
 UPLOAD_FOLDER = os.path.join(
-    app.root_path,
+    BASE_DIR,
     "uploads"
 )
 
@@ -81,13 +90,9 @@ from static_files import static_bp
 # -------------------------
 
 app.register_blueprint(auth_bp)
-
 app.register_blueprint(admin_bp)
-
 app.register_blueprint(students_bp)
-
 app.register_blueprint(materials_bp)
-
 app.register_blueprint(progress_bp)
 
 # Keep static files last
@@ -103,24 +108,15 @@ def home():
     return render_template("login.html")
 
 
-
-
-# -------------------------
-# REGISTER PAGE
-# -------------------------
-
 @app.route("/register")
 def register_page():
     return render_template("register.html")
 
 
-# -------------------------
-# LOGIN PAGE
-# -------------------------
-
 @app.route("/login")
 def login_page():
     return render_template("login.html")
+
 
 @app.route("/btech")
 def btech_page():

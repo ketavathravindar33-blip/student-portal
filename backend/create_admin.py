@@ -1,5 +1,4 @@
-
-from database import get_connection
+from database import get_supabase_client
 from werkzeug.security import (
     generate_password_hash,
     check_password_hash
@@ -12,11 +11,8 @@ print("2. Change Admin Password")
 
 choice = input("\nEnter your choice: ")
 
-conn = None
-
 try:
-    conn = get_connection()
-    cursor = conn.cursor()
+    supabase = get_supabase_client()
 
     # -------------------------
     # CREATE ADMIN
@@ -24,29 +20,39 @@ try:
 
     if choice == "1":
 
-        username = input("Admin username: ")
-        email = input("Admin email: ")
+        username = input("Admin username: ").strip()
+        email = input("Admin email: ").strip().lower()
         password = getpass.getpass("Admin password: ")
+
+        if not username or not email:
+            raise ValueError("Username and email are required!")
 
         if len(password) < 12:
             raise ValueError(
                 "Password must have at least 12 characters"
             )
 
-        password_hash = generate_password_hash(password)
-
-        cursor.execute(
-            """
-            INSERT INTO Users
-            (username, email, password_hash, role)
-            VALUES (?, ?, ?, 'admin')
-            """,
-            (username, email, password_hash)
+        # Check whether email already exists
+        existing_admin = (
+            supabase.table("users")
+            .select("user_id")
+            .eq("email", email)
+            .execute()
         )
 
-        conn.commit()
+        if existing_admin.data:
+            raise ValueError("This email is already registered!")
 
-        print("Admin account created successfully!")
+        password_hash = generate_password_hash(password)
+
+        supabase.table("users").insert({
+            "username": username,
+            "email": email,
+            "password_hash": password_hash,
+            "role": "admin"
+        }).execute()
+
+        print("\nAdmin account created successfully!")
 
     # -------------------------
     # CHANGE ADMIN PASSWORD
@@ -54,28 +60,27 @@ try:
 
     elif choice == "2":
 
-        email = input("Enter admin email: ")
+        email = input("Enter admin email: ").strip().lower()
 
-        cursor.execute(
-            """
-            SELECT user_id, password_hash
-            FROM Users
-            WHERE email = ? AND role = 'admin'
-            """,
-            (email,)
+        response = (
+            supabase.table("users")
+            .select("user_id, password_hash")
+            .eq("email", email)
+            .eq("role", "admin")
+            .execute()
         )
 
-        admin = cursor.fetchone()
-
-        if admin is None:
+        if not response.data:
             raise ValueError("Admin account not found!")
+
+        admin = response.data[0]
 
         current_password = getpass.getpass(
             "Enter current password: "
         )
 
         if not check_password_hash(
-            admin.password_hash,
+            admin["password_hash"],
             current_password
         ):
             raise ValueError("Current password is incorrect!")
@@ -103,30 +108,18 @@ try:
 
         new_password_hash = generate_password_hash(new_password)
 
-        cursor.execute(
-            """
-            UPDATE Users
-            SET password_hash = ?
-            WHERE user_id = ? AND role = 'admin'
-            """,
-            (new_password_hash, admin.user_id)
-        )
+        supabase.table("users").update({
+            "password_hash": new_password_hash
+        }).eq(
+            "user_id", admin["user_id"]
+        ).eq(
+            "role", "admin"
+        ).execute()
 
-        conn.commit()
-
-        print("Admin password changed successfully!")
+        print("\nAdmin password changed successfully!")
 
     else:
-        print("Invalid choice!")
+        print("\nInvalid choice!")
 
 except Exception as e:
-
-    if conn:
-        conn.rollback()
-
-    print("Error:", e)
-
-finally:
-
-    if conn:
-        conn.close()
+    print("\nError:", e)

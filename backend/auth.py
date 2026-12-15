@@ -1,25 +1,9 @@
-from flask import (
-    Blueprint,
-    request,
-    jsonify,
-    session
-)
-
-from werkzeug.security import (
-    generate_password_hash,
-    check_password_hash
-)
-
+from flask import Blueprint, request, jsonify, session
+from werkzeug.security import generate_password_hash, check_password_hash
 from flask_wtf.csrf import generate_csrf
-
-from database import get_connection
-
 from functools import wraps
 
-
-# =================================
-# AUTHENTICATION BLUEPRINT
-# =================================
+from database import get_supabase_client
 
 auth_bp = Blueprint("auth", __name__)
 
@@ -50,36 +34,44 @@ def register():
     password = data.get("password", "")
 
     if not username or not email or not password:
-
         return jsonify({
             "message": "All fields are required"
         }), 400
 
     if len(password) < 8:
-
         return jsonify({
             "message": "Password must contain at least 8 characters"
         }), 400
 
     password_hash = generate_password_hash(password)
 
-    conn = None
-
     try:
 
-        conn = get_connection()
-        cursor = conn.cursor()
+        supabase = get_supabase_client()
 
-        cursor.execute(
-            """
-            INSERT INTO Users
-            (username, email, password_hash, role)
-            VALUES (?, ?, ?, 'student')
-            """,
-            (username, email, password_hash)
+        existing = (
+            supabase.table("users")
+            .select("user_id")
+            .eq("email", email)
+            .limit(1)
+            .execute()
         )
 
-        conn.commit()
+        if existing.data:
+            return jsonify({
+                "message": "Email already registered"
+            }), 409
+
+        result = (
+            supabase.table("users")
+            .insert({
+                "username": username,
+                "email": email,
+                "password_hash": password_hash,
+                "role": "student"
+            })
+            .execute()
+        )
 
         return jsonify({
             "message": "Registration successful"
@@ -89,20 +81,9 @@ def register():
 
         print("Registration error:", e)
 
-        import traceback
-        traceback.print_exc()
-
-        if conn:
-            conn.rollback()
-
         return jsonify({
             "message": "Registration failed"
-        }), 400
-
-    finally:
-
-        if conn:
-            conn.close()
+        }), 500
 
 
 # =================================
@@ -118,71 +99,65 @@ def login():
     password = data.get("password", "")
 
     if not email or not password:
-
         return jsonify({
             "message": "Email and password are required"
         }), 400
 
-    conn = None
-
     try:
 
-        conn = get_connection()
-        cursor = conn.cursor()
+        supabase = get_supabase_client()
 
-        cursor.execute(
-            """
-            SELECT user_id, username, email,
-                   password_hash, role
-            FROM Users
-            WHERE email = ?
-            """,
-            (email,)
+        result = (
+            supabase.table("users")
+            .select("user_id, username, email, password_hash, role")
+            .eq("email", email)
+            .limit(1)
+            .execute()
         )
 
-        user = cursor.fetchone()
-
-        if user is None:
-
+        if not result.data:
             return jsonify({
                 "message": "Invalid email or password"
             }), 401
 
+        user = result.data[0]
+
         if not check_password_hash(
-            user.password_hash,
+            user["password_hash"],
             password
         ):
-
             return jsonify({
                 "message": "Invalid email or password"
             }), 401
 
         session.clear()
-
         session.permanent = True
 
-        session["user_id"] = user.user_id
-        session["username"] = user.username
-        session["role"] = user.role
+        session["user_id"] = user["user_id"]
+        session["username"] = user["username"]
+        session["role"] = user["role"]
 
         return jsonify({
             "message": "Login successful",
             "user": {
-                "id": user.user_id,
-                "username": user.username,
-                "email": user.email,
-                "role": user.role
+                "id": user["user_id"],
+                "username": user["username"],
+                "email": user["email"],
+                "role": user["role"]
             }
         })
 
-    finally:
+    except Exception as e:
 
-        if conn:
-            conn.close()
+        print("Login error:", e)
+
+        return jsonify({
+            "message": "Login failed"
+        }), 500
 
 
 # =================================
-# LOGIN REQUIRED DECORATOR
+# LOGIN REQUIRED
 # =================================
 
 def login_required(function):
@@ -191,7 +166,6 @@ def login_required(function):
     def wrapper(*args, **kwargs):
 
         if "user_id" not in session:
-
             return jsonify({
                 "message": "Please login first"
             }), 401
@@ -202,7 +176,7 @@ def login_required(function):
 
 
 # =================================
-# ADMIN REQUIRED DECORATOR
+# ADMIN REQUIRED
 # =================================
 
 def admin_required(function):
@@ -211,13 +185,11 @@ def admin_required(function):
     def wrapper(*args, **kwargs):
 
         if "user_id" not in session:
-
             return jsonify({
                 "message": "Please login first"
             }), 401
 
         if session.get("role") != "admin":
-
             return jsonify({
                 "message": "Admin access required"
             }), 403
