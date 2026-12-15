@@ -210,5 +210,6 @@ def logout():
     session.clear()
 
     return jsonify({
-        "message": "Logout successful"
-    })
+        "success": True,
+        "message": "Logged out successfully"
+    }), 200
