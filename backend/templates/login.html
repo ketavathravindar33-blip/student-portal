@@ -1,1 +1,231 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Study Portal - Login</title>
+
+    <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f0f4f8;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    min-height: 100vh;
+}
+
+.login-container {
+    background: white;
+    padding: 35px;
+
+    width: 380px;
+    border-radius: 12px;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+
+    text-align: center;
+}
+
+h1 {
+    color: #2563eb;
+    margin-bottom: 10px;
+}
+
+.login-container > p {
+    color: #666;
+    margin-bottom: 25px;
+}
+
+.form-group {
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 7px;
+    font-weight: bold;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+
+    background: #2563eb;
+    color: white;
+
+    border: none;
+    border-radius: 6px;
+
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+a {
+    color: #2563eb;
+    text-decoration: none;
+}
+
+#message {
+    margin-top: 15px;
+}
+
+   </style>
+</head>      
+
+<body>
+
+    <div class="login-container">
+
+        <h1>Student Study Portal</h1>
+
+        <p>Welcome back! Please login to continue.</p>
+
+        <form id="loginForm">
+
+            <div class="form-group">
+                <label>Email</label>
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter your email"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Enter your password"
+                    required>
+            </div>
+
+            <button type="submit">Login</button>
+
+            <p id="message"></p>
+
+        </form>
+
+        <p>
+            Don't have an account?
+            <a href="/register">Register here</a>
+        </p>
+
+    </div>
+
+   <script >
+    const loginForm = document.getElementById("loginForm");
+
+loginForm.addEventListener("submit", async function (event) {
+
+    event.preventDefault();
+
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+    const message = document.getElementById("message");
+
+    try {
+
+        // 1. Get CSRF token
+        const csrfResponse = await fetch("/api/csrf", {
+            credentials: "same-origin"
+        });
+
+        if (!csrfResponse.ok) {
+            throw new Error("Unable to get CSRF token");
+        }
+
+        const csrfData = await csrfResponse.json();
+
+        // 2. Send login request
+        const response = await fetch("/api/login", {
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json",
+                "X-CSRFToken": csrfData.csrf_token
+            },
+
+            credentials: "same-origin",
+
+            body: JSON.stringify({
+                email: email,
+                password: password
+            })
+        });
+
+        // 3. Read backend response
+        const data = await response.json();
+
+        // 4. Check login result
+        if (response.ok) {
+
+            message.textContent = data.message || "Login successful!";
+            message.style.color = "green";
+
+            console.log("Login response:", data);
+
+            // 5. Get user role
+            const role = data.user?.role;
+
+            // 6. Redirect based on role
+            if (role === "admin") {
+
+                window.location.href = "/admin/dashboard";
+
+            } else if (role === "student") {
+
+                window.location.href = "/student/dashboard";
+
+            } else {
+
+                message.textContent = "Unknown user role!";
+                message.style.color = "red";
+
+            }
+
+        } else {
+
+            message.textContent = data.message || "Login failed!";
+            message.style.color = "red";
+
+        }
+
+    } catch (error) {
+
+        console.error("Login error:", error);
+
+        message.textContent = "Unable to connect to server.";
+        message.style.color = "red";
+
+    }
+
+});
+   </script>
+</body>
+</html>
+
