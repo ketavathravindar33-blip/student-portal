@@ -1,1 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Units</title>
 
+    <style>
+        .total {
+            margin: 20px;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            cursor: pointer;
+        }
+
+        /* Hide all units initially */
+        .unit {
+            display: none;
+            margin-top: 20px;
+            padding: 15px;
+            border: 1px solid black;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="total">
+
+        <!-- UNIT BUTTONS -->
+
+        <button onclick="showUnit(1)">Unit 1</button>
+        <button onclick="showUnit(2)">Unit 2</button>
+        <button onclick="showUnit(3)">Unit 3</button>
+        <button onclick="showUnit(4)">Unit 4</button>
+        <button onclick="showUnit(5)">Unit 5</button>
+
+
+        <!-- UNIT 1 -->
+
+        <div class="unit" id="unit1">
+            <h2>Unit 1</h2>
+
+            <div class="sqa">
+                <p>Unit 1 SAQ 1</p>
+            </div>
+
+            <div class="lqa">
+                <p>Unit 1 LQA 1</p>
+            </div>
+        </div>
+
+
+        <!-- UNIT 2 -->
+
+        <div class="unit" id="unit2">
+            <h2>Unit 2</h2>
+
+            <div class="sqa">
+                <p>Unit 2 SAQ 1</p>
+            </div>
+
+            <div class="lqa">
+                <p>Unit 2 LQA 1</p>
+            </div>
+        </div>
+
+
+        <!-- UNIT 3 -->
+
+        <div class="unit" id="unit3">
+            <h2>Unit 3</h2>
+
+            <div class="sqa">
+                <p>Unit 3 SAQ 1</p>
+            </div>
+
+            <div class="lqa">
+                <p>Unit 3 LQA 1</p>
+            </div>
+        </div>
+
+
+        <!-- UNIT 4 -->
+
+        <div class="unit" id="unit4">
+            <h2>Unit 4</h2>
+
+            <div class="sqa">
+                <p>Unit 4 SAQ 1</p>
+            </div>
+
+            <div class="lqa">
+                <p>Unit 4 LQA 1</p>
+            </div>
+        </div>
+
+
+        <!-- UNIT 5 -->
+
+        <div class="unit" id="unit5">
+            <h2>Unit 5</h2>
+
+            <div class="sqa">
+                <p>Unit 5 SAQ 1</p>
+            </div>
+
+            <div class="lqa">
+                <p>Unit 5 LQA 1</p>
+            </div>
+        </div>
+
+    </div>
+
+
+    <script>
+
+        function showUnit(number) {
+
+            // Select all units
+            let units = document.querySelectorAll(".unit");
+
+            // Hide all units
+            units.forEach(function(unit) {
+                unit.style.display = "none";
+            });
+
+            // Show selected unit
+            document.getElementById("unit" + number).style.display = "block";
+
+        }
+
+    </script>
+
+</body>
+</html>
