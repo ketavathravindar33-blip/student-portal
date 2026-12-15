@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>B.Tech Semesters</title>
+
+    <style>/* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Page Background */
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    min-height: 100vh;
+    padding: 30px;
+}
+
+/* Main Container */
+.dashboard-container {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 35px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    text-align: center;
+}
+
+/* Headings */
+h1 {
+    color: #333;
+    margin-bottom: 15px;
+    font-size: 32px;
+}
+
+h2 {
+    color: #555;
+    margin-bottom: 30px;
+}
+
+h3 {
+    color: #333;
+    margin-bottom: 15px;
+}
+
+/* Cards Grid */
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin: 30px 0;
+}
+
+/* Individual Card */
+.card {
+    background: #f8f9ff;
+    padding: 30px 20px;
+    border-radius: 12px;
+    border: 1px solid #ddd;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    border-color: #667eea;
+}
+
+.card h3 {
+    color: #5a4fcf;
+    font-size: 21px;
+}
+
+.card p {
+    color: #666;
+    margin: 15px 0;
+    line-height: 1.5;
+}
+
+/* Buttons */
+button {
+    background: #667eea;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #4c56c5;
+    transform: scale(1.04);
+}
+
+/* Logout Button */
+#logoutBtn {
+    background: #e74c3c;
+    margin-top: 20px;
+}
+
+#logoutBtn:hover {
+    background: #c0392b;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+
+    .dashboard-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .dashboard-container {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .dashboard-cards {
+        grid-template-columns: 1fr;
+    }
+
+    body {
+        padding: 10px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+}</style>
+</head>
+<body>
+
+    <div class="dashboard-container">
+
+        <h1>B.Tech</h1>
+        <h2>Select Your Semester</h2>
+
+        <div class="dashboard-cards">
+
+            <div class="card">
+                <h3>1st Semester</h3>
+                <button onclick="location.href='student/semester 1.html'">View Subjects</button>
+            </div>
+
+            <div class="card">
+                <h3>2nd Semester</h3>
+                <button onclick="location.href='student/semester 2.html'">View Subjects</button>
+            </div>
+
+            <div class="card">
+                <h3>3rd Semester</h3>
+                <button onclick="location.href='student/semester 3.html'">View Subjects</button>
+            </div>
+
+            <div class="card">
+                <h3>4th Semester</h3>
+                <button onclick="location.href='student/semester 4.html'">View Subjects</button>
+            </div>
+
+            <div class="card">
+                <h3>5th Semester</h3>
+                <button onclick="location.href='student/semester 5.html'">View Subjects</button>
+            </div>
+
+            <div class="card">
+                <h3>6th Semester</h3>
+                <button onclick="location.href='student/semester 6.html'">View Subjects</button>
+            </div>
+
+            <div class="card">
+                <h3>7th Semester</h3>
+                <button onclick="location.href='student/semester 7.html'">View Subjects</button>
+            </div>
+
+            <div class="card">
+                <h3>8th Semester</h3>
+                <button onclick="location.href='student/semester 8.html'">View Subjects</button>
+            </div>
+
+        </div>
+
+      
+    </div>
+
+</body>
+</html>

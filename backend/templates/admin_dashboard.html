@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard</title>
+
+    <!-- Connect CSS -->
+    <style>
+/* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6fb;
+    color: #333;
+}
+
+/* Dashboard Container */
+.dashboard-container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 50px auto;
+    padding: 30px;
+}
+
+/* Headings */
+.dashboard-container h1 {
+    font-size: 32px;
+    color: #1e293b;
+    margin-bottom: 15px;
+}
+
+.dashboard-container h2 {
+    font-size: 22px;
+    color: #2563eb;
+    margin-bottom: 10px;
+}
+
+.dashboard-container > p {
+    color: #64748b;
+    margin-bottom: 35px;
+}
+
+/* Dashboard Cards */
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.card {
+    background: white;
+    padding: 30px 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+    border-top: 4px solid #2563eb;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
+}
+
+.card h3 {
+    color: #1e293b;
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.card p {
+    color: #64748b;
+    line-height: 1.6;
+}
+
+/* Logout Button */
+button {
+    margin-top: 35px;
+    padding: 12px 28px;
+    background: #dc2626;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+button:hover {
+    background: #b91c1c;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .dashboard-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-container {
+        width: 95%;
+        padding: 20px;
+        margin: 25px auto;
+    }
+
+    .dashboard-container h1 {
+        font-size: 26px;
+    }
+}
+</style>
+
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <h1>Admin Dashboard</h1>
+
+        <h2>Welcome, <span id="adminUsername">Admin</span>!</h2>
+
+        <p>You have successfully logged in.</p>
+
+        <div class="dashboard-cards">
+
+            <div class="card">
+                <h3>Student Management</h3>
+                <p>View, update and delete student accounts.</p>
+            </div>
+
+            <div class="card" onclick="location.href='upload_material.html'">
+                <h3>Study Materials</h3>
+                <p>Manage study materials.</p>
+            </div>
+
+            <div class="card">
+                <h3>Study Progress</h3>
+                <p>Monitor student learning progress.</p>
+            </div>
+
+        </div>
+
+        <button id="logoutBtn">Logout</button>
+
+    </div>
+
+    <!-- Connect JavaScript -->
+    <script >// Admin Dashboard JavaScript
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    // Get admin dashboard elements
+    const usernameElement = document.getElementById("adminUsername");
+    const logoutButton = document.getElementById("logoutBtn");
+
+    // Display admin username
+    async function loadAdminDetails() {
+
+        try {
+            const response = await fetch("/api/admin/dashboard", {
+                method: "GET",
+                credentials: "same-origin"
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                window.location.href = "/login";
+                return;
+            }
+
+            if (usernameElement) {
+                usernameElement.textContent = data.username;
+            }
+
+        } catch (error) {
+            console.error("Admin details error:", error);
+        }
+    }
+
+    // Logout function
+    async function logout() {
+
+        try {
+            // Get CSRF token
+            const csrfResponse = await fetch("/api/csrf", {
+                credentials: "same-origin"
+            });
+
+            const csrfData = await csrfResponse.json();
+
+            // Send logout request
+            const response = await fetch("/api/logout", {
+                method: "POST",
+                headers: {
+                    "X-CSRFToken": csrfData.csrf_token
+                },
+                credentials: "same-origin"
+            });
+
+            const data = await response.json();
+
+            if (response.ok) {
+                alert(data.message);
+                window.location.href = "/login";
+            } else {
+                alert(data.message || "Logout failed");
+            }
+
+        } catch (error) {
+            console.error("Logout error:", error);
+            alert("Unable to connect to server.");
+        }
+    }
+
+    // Attach logout event
+    if (logoutButton) {
+        logoutButton.addEventListener("click", logout);
+    }
+
+    // Load admin information
+    loadAdminDetails();
+
+});</script>
+
+</body>
+</html>

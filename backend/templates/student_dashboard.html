@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Dashboard</title>
+
+    <style>/* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body */
+body {
+    font-family: Arial, sans-serif;
+    background: #f0f4f8;
+    min-height: 100vh;
+    color: #333;
+}
+
+/* Dashboard Container */
+.dashboard-container {
+    max-width: 1100px;
+    margin: 50px auto;
+    padding: 30px;
+    text-align: center;
+}
+
+/* Main Heading */
+.dashboard-container h1 {
+    color: #2563eb;
+    margin-bottom: 20px;
+    font-size: 32px;
+}
+
+/* Welcome Heading */
+.dashboard-container h2 {
+    margin-bottom: 12px;
+    color: #333;
+}
+
+/* Description */
+.dashboard-container > p {
+    color: #666;
+    margin-bottom: 35px;
+}
+
+/* Dashboard Cards */
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin: 30px 0;
+}
+
+/* Individual Card */
+.card {
+    background: white;
+    padding: 35px 20px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+/* Card Hover */
+.card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Card Heading */
+.card h3 {
+    color: #2563eb;
+    margin-bottom: 15px;
+    font-size: 21px;
+}
+
+/* Card Description */
+.card p {
+    color: #666;
+    line-height: 1.6;
+}
+
+/* Logout Button */
+#logoutBtn {
+    padding: 12px 35px;
+    background: #dc2626;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#logoutBtn:hover {
+    background: #b91c1c;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+
+    .dashboard-container {
+        margin: 20px auto;
+        padding: 20px;
+    }
+
+    .dashboard-cards {
+        grid-template-columns: 1fr;
+    }
+
+}</style>
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <h1>Student Dashboard</h1>
+
+        <h2>Welcome, Student!</h2>
+
+        <p>You have successfully logged in.</p>
+
+        <div class="dashboard-cards">
+
+            <div class="card" onclick="location.href='btech.html'">
+            
+                <h3>Study Materials</h3>
+                <p>Access your available study materials.</p>
+                
+            </div>
+
+            <div class="card">
+                <h3>My Progress</h3>
+                <p>Track your learning progress.</p>
+            </div>
+
+            <div class="card">
+                <h3>My Profile</h3>
+                <p>View and update your profile.</p>
+            </div>
+
+        </div>
+
+        <button id="logoutBtn">Logout</button>
+
+    </div>
+
+    <script>
+// Logout functionality
+document.getElementById("logoutBtn").addEventListener("click", async function () {
+
+    try {
+        const response = await fetch("/api/logout", {
+            method: "POST",
+            credentials: "same-origin",
+            headers: {
+                "Content-Type": "application/json"
+            }
+        });
+
+        if (response.ok) {
+            window.location.href = "/login";
+        } else {
+            alert("Logout failed. Please try again.");
+        }
+
+    } catch (error) {
+        console.error("Logout error:", error);
+        alert("Unable to connect to the server.");
+    }
+
+});
+
+
+// Study Materials navigation
+document.querySelector(".card").addEventListener("click", function () {
+    window.location.href = "/btech";
+});
+</script>
+
+</body>
+</html>
