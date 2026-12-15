@@ -1,1 +1,274 @@
 
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Upload Study Material</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #f1f5f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 10px;
+            color: #1e293b;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #334155;
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 90px;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: #2563eb;
+        }
+
+        input[type="file"] {
+            background: #f8fafc;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        button:disabled {
+            background: #94a3b8;
+            cursor: not-allowed;
+        }
+
+        #message {
+            margin-top: 20px;
+            text-align: center;
+            font-weight: bold;
+            overflow-wrap: anywhere;
+        }
+
+        .success {
+            color: #15803d;
+        }
+
+        .error {
+            color: #dc2626;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Upload Study Material</h1>
+
+        <p class="subtitle">
+            Admin Study Material Management
+        </p>
+
+        <form id="uploadForm">
+
+            <div class="form-group">
+
+                <label for="title">Material Title</label>
+
+                <input
+                    type="text"
+                    id="title"
+                    name="title"
+                    placeholder="Enter material title"
+                    required
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="description">Description</label>
+
+                <textarea
+                    id="description"
+                    name="description"
+                    placeholder="Enter material description"
+                ></textarea>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="file">Select PDF</label>
+
+                <input
+                    type="file"
+                    id="file"
+                    name="file"
+                    accept=".pdf,application/pdf"
+                    required
+                >
+
+            </div>
+
+            <button type="submit" id="uploadButton">
+                Upload Material
+            </button>
+
+        </form>
+
+        <p id="message" role="status" aria-live="polite"></p>
+
+    </div>
+
+    <script>
+
+        const uploadForm = document.getElementById("uploadForm");
+
+        const message = document.getElementById("message");
+
+        const uploadButton = document.getElementById("uploadButton");
+
+
+        uploadForm.addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+            message.textContent = "";
+            message.className = "";
+
+            const formData = new FormData(uploadForm);
+
+            uploadButton.disabled = true;
+            uploadButton.textContent = "Uploading...";
+
+            try {
+
+                // Get CSRF token
+                const csrfResponse = await fetch("/api/csrf", {
+                    credentials: "same-origin"
+                });
+
+                const csrfData = await csrfResponse.json();
+
+                if (!csrfResponse.ok || !csrfData.csrf_token) {
+                    throw new Error("Unable to get security token");
+                }
+
+                // Upload PDF to Flask API
+                const response = await fetch("/api/admin/materials", {
+
+                    method: "POST",
+
+                    credentials: "same-origin",
+
+                    headers: {
+                        "X-CSRFToken": csrfData.csrf_token
+                    },
+
+                    body: formData
+
+                });
+
+                const result = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(result.message || "Upload failed");
+                }
+
+                message.textContent =
+                    result.message +
+                    " Cloud path: " +
+                    result.cloud_path;
+
+                message.className = "success";
+
+                uploadForm.reset();
+
+            }
+
+            catch(error) {
+
+                message.textContent = error.message;
+
+                message.className = "error";
+
+            }
+
+            finally {
+
+                uploadButton.disabled = false;
+                uploadButton.textContent = "Upload Material";
+
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>
