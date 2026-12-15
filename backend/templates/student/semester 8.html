@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>IV Year II Semester</title>
+
+<style>
+
+/* GENERAL RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    padding: 30px;
+    min-height: 100vh;
+}
+
+/* MAIN CONTAINER */
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* PAGE TITLE */
+
+.page-title {
+    text-align: center;
+    color: #333;
+    font-size: 32px;
+    margin-bottom: 10px;
+    animation: titleAnimation 1s ease;
+}
+
+.subtitle {
+    text-align: center;
+    color: #666;
+    margin-bottom: 25px;
+}
+
+@keyframes titleAnimation {
+    from {
+        opacity: 0;
+        transform: translateY(-40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ROBOT ANIMATION */
+
+.ai-container {
+    position: relative;
+    width: 100%;
+    height: 320px;
+    overflow: hidden;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    background: linear-gradient(135deg, #020024, #090979, #00d4ff);
+}
+
+/* MOVING BACKGROUND */
+
+.robot-bg {
+    position: absolute;
+    width: 200%;
+    height: 200%;
+
+    background: radial-gradient(
+        circle,
+        rgba(0,255,255,0.2) 2px,
+        transparent 3px
+    );
+
+    background-size: 45px 45px;
+    animation: backgroundMove 15s linear infinite;
+}
+
+@keyframes backgroundMove {
+    from {
+        transform: translate(0, 0);
+    }
+
+    to {
+        transform: translate(-45px, -45px);
+    }
+}
+
+/* ROBOT */
+
+.robot {
+    position: absolute;
+    left: 50%;
+    top: 45%;
+    transform: translate(-50%, -50%);
+    width: 150px;
+    height: 190px;
+    animation: robotFloat 3s ease-in-out infinite;
+    z-index: 5;
+}
+
+@keyframes robotFloat {
+    0%, 100% {
+        margin-top: 0;
+    }
+
+    50% {
+        margin-top: -15px;
+    }
+}
+
+/* ROBOT HEAD */
+
+.robot-head {
+    position: absolute;
+    top: 0;
+    left: 25px;
+    width: 100px;
+    height: 80px;
+
+    background: linear-gradient(145deg, #d9faff, #5299c9);
+    border: 4px solid #00ffff;
+    border-radius: 25px;
+    box-shadow: 0 0 25px #00ffff;
+}
+
+/* ROBOT EYES */
+
+.robot-eye {
+    position: absolute;
+    top: 27px;
+    width: 15px;
+    height: 15px;
+    background: #00ffff;
+    border-radius: 50%;
+    box-shadow: 0 0 15px #00ffff;
+    animation: blink 3s infinite;
+}
+
+.eye-left {
+    left: 22px;
+}
+
+.eye-right {
+    right: 22px;
+}
+
+@keyframes blink {
+    0%, 45%, 55%, 100% {
+        transform: scaleY(1);
+    }
+
+    50% {
+        transform: scaleY(0.1);
+    }
+}
+
+/* ROBOT MOUTH */
+
+.robot-mouth {
+    position: absolute;
+    bottom: 12px;
+    left: 35px;
+    width: 25px;
+    height: 5px;
+    background: #007bff;
+    border-radius: 10px;
+}
+
+/* ROBOT ANTENNA */
+
+.robot-antenna {
+    position: absolute;
+    top: -25px;
+    left: 70px;
+    width: 5px;
+    height: 25px;
+    background: #00ffff;
+}
+
+.robot-antenna::after {
+    content: "";
+    position: absolute;
+    top: -8px;
+    left: -5px;
+    width: 15px;
+    height: 15px;
+    background: #00ffff;
+    border-radius: 50%;
+    box-shadow: 0 0 15px #00ffff;
+}
+
+/* ROBOT BODY */
+
+.robot-body {
+    position: absolute;
+    top: 90px;
+    left: 35px;
+    width: 80px;
+    height: 90px;
+
+    background: linear-gradient(145deg, #a6eaff, #246baf);
+    border: 3px solid #00ffff;
+    border-radius: 15px;
+    box-shadow: 0 0 20px #00ffff;
+}
+
+/* ROBOT HEART */
+
+.robot-heart {
+    position: absolute;
+    top: 25px;
+    left: 25px;
+    width: 25px;
+    height: 25px;
+    border: 3px solid #00ffff;
+    border-radius: 50%;
+    box-shadow: 0 0 15px #00ffff;
+    animation: heartPulse 1.5s infinite alternate;
+}
+
+@keyframes heartPulse {
+    from {
+        transform: scale(0.8);
+    }
+
+    to {
+        transform: scale(1.2);
+    }
+}
+
+/* ROBOT ARMS */
+
+.robot-arm {
+    position: absolute;
+    top: 105px;
+    width: 45px;
+    height: 12px;
+    background: #00ffff;
+    border-radius: 10px;
+    transform-origin: center;
+}
+
+.arm-left {
+    left: -10px;
+    animation: leftArm 2s ease-in-out infinite alternate;
+}
+
+.arm-right {
+    right: -10px;
+    animation: rightArm 2s ease-in-out infinite alternate;
+}
+
+@keyframes leftArm {
+    from {
+        transform: rotate(-30deg);
+    }
+
+    to {
+        transform: rotate(35deg);
+    }
+}
+
+@keyframes rightArm {
+    from {
+        transform: rotate(30deg);
+    }
+
+    to {
+        transform: rotate(-35deg);
+    }
+}
+
+/* FLOATING TECHNOLOGY LABELS */
+
+.tech-label {
+    position: absolute;
+    color: #00ffff;
+    font-weight: bold;
+    font-size: 17px;
+    text-shadow: 0 0 12px #00ffff;
+    animation: labelFloat 3s ease-in-out infinite alternate;
+}
+
+.label1 {
+    top: 40px;
+    left: 12%;
+}
+
+.label2 {
+    top: 100px;
+    right: 12%;
+    animation-delay: 1s;
+}
+
+.label3 {
+    bottom: 65px;
+    left: 15%;
+    animation-delay: 0.5s;
+}
+
+.label4 {
+    bottom: 80px;
+    right: 15%;
+    animation-delay: 1.5s;
+}
+
+.label5 {
+    top: 35px;
+    right: 35%;
+    animation-delay: 0.8s;
+}
+
+@keyframes labelFloat {
+    from {
+        transform: translateY(10px);
+        opacity: 0.5;
+    }
+
+    to {
+        transform: translateY(-10px);
+        opacity: 1;
+    }
+}
+
+/* FLOATING PARTICLES */
+
+.robot-particle {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: #00ffff;
+    border-radius: 50%;
+    box-shadow: 0 0 15px #00ffff;
+    animation: particleMove 4s linear infinite;
+}
+
+.particle1 {
+    left: 25%;
+    top: 30%;
+}
+
+.particle2 {
+    left: 75%;
+    top: 60%;
+    animation-delay: 1s;
+}
+
+.particle3 {
+    left: 45%;
+    top: 80%;
+    animation-delay: 2s;
+}
+
+@keyframes particleMove {
+    0% {
+        transform: translateY(0) scale(0.5);
+        opacity: 0.3;
+    }
+
+    50% {
+        transform: translateY(-40px) scale(1.5);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-80px) scale(0.5);
+        opacity: 0;
+    }
+}
+
+/* BOTTOM TEXT */
+
+.robot-title {
+    position: absolute;
+    bottom: 15px;
+    width: 100%;
+    text-align: center;
+    color: #00ffff;
+    font-size: 20px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    text-shadow: 0 0 15px #00ffff;
+}
+
+/* SUBJECT CONTAINER */
+
+.subjects-container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    padding: 10px;
+}
+
+/* SUBJECT CARD */
+
+.subject-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    animation: cardEntry 0.8s ease forwards;
+}
+
+.subject-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
+}
+
+@keyframes cardEntry {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* SUBJECT HEADER */
+
+.subject-header {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+.subject-header h2 {
+    font-size: 19px;
+    margin-bottom: 8px;
+    color: white;
+}
+
+.subject-header p {
+    font-size: 14px;
+}
+
+/* SUBJECT BUTTONS */
+
+.subject-actions {
+    background: white;
+    padding: 15px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.subject-actions button {
+    padding: 12px 5px;
+    border: none;
+    border-radius: 8px;
+    background: #667eea;
+    color: white;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.subject-actions button:hover {
+    background: #4b55b8;
+    transform: scale(1.05);
+}
+
+/* ELECTIVE BUTTON */
+
+.elective-btn {
+    grid-column: 1 / -1;
+    background: #11998e !important;
+}
+
+.elective-btn:hover {
+    background: #087f75 !important;
+}
+
+/* TOTAL SUBJECTS */
+
+.total {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 18px;
+    color: #444;
+}
+
+/* TABLET RESPONSIVE */
+
+@media (max-width: 900px) {
+
+    body {
+        padding: 15px;
+    }
+
+    .ai-container {
+        height: 280px;
+    }
+
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 10px;
+    }
+
+    .container {
+        padding: 15px;
+    }
+
+    .page-title {
+        font-size: 25px;
+    }
+
+    .ai-container {
+        height: 250px;
+    }
+
+    .robot {
+        transform: translate(-50%, -50%) scale(0.8);
+    }
+
+    .tech-label {
+        font-size: 11px;
+    }
+
+    .robot-title {
+        font-size: 13px;
+        letter-spacing: 2px;
+    }
+
+    .subjects-container {
+        grid-template-columns: 1fr;
+        padding: 5px;
+    }
+
+}
+
+/* REDUCE ANIMATIONS WHEN REQUESTED */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- PAGE TITLE -->
+
+<h1 class="page-title">
+    B.Tech CSE
+</h1>
+
+<p class="subtitle">
+    IV Year - II Semester | Select a subject to access study materials.
+</p>
+
+<!-- ROBOT ANIMATION -->
+
+<div class="ai-container">
+<div class="robot-bg"></div>
+
+<!-- FLOATING TECHNOLOGY LABELS -->
+
+<div class="tech-label label1">👥 MANAGEMENT</div>
+
+<div class="tech-label label2">📊 ORGANIZATION</div>
+
+<div class="tech-label label3">🤝 TEAMWORK</div>
+
+<div class="tech-label label4">💼 LEADERSHIP</div>
+
+<div class="tech-label label5">CAREER</div>
+
+
+<!-- ROBOT -->
+
+<div class="robot">
+
+    <div class="robot-antenna"></div>
+
+    <div class="robot-head">
+
+        <div class="robot-eye eye-left"></div>
+
+        <div class="robot-eye eye-right"></div>
+
+        <div class="robot-mouth"></div>
+
+    </div>
+
+    <div class="robot-arm arm-left"></div>
+
+    <div class="robot-arm arm-right"></div>
+
+    <div class="robot-body">
+
+        <div class="robot-heart"></div>
+
+    </div>
+
+</div>
+
+
+<!-- FLOATING PARTICLES -->
+
+<div class="robot-particle particle1"></div>
+
+<div class="robot-particle particle2"></div>
+
+<div class="robot-particle particle3"></div>
+
+
+<!-- BOTTOM TEXT -->
+
+<div class="robot-title">
+    FUTURE TECHNOLOGY
+</div>
+</div>
+
+<!-- SUBJECT CARDS -->
+
+<div class="subjects-container">
+<!-- SUBJECT 1 -->
+
+<div class="subject-card">
+
+    <div class="subject-header">
+
+        <h2>Organizational Behavior</h2>
+
+        <p>IV Year II Semester</p>
+
+    </div>
+
+    <div class="subject-actions">
+
+        <button type="button" onclick="openMaterial('notes', 'organizational_behavior')">
+            Notes
+        </button>
+
+        <button type="button" onclick="openMaterial('textbook', 'organizational_behavior')">
+            Textbook
+        </button>
+
+        <button type="button" onclick="openMaterial('lqa', 'organizational_behavior')">
+            1 Marks Questions
+        </button>
+
+        <button type="button" onclick="openMaterial('sqa', 'organizational_behavior')">
+            Long Questions & Answers
+        </button>
+
+        <button type="button" class="elective-btn" onclick="openMaterial('syllabus', 'organizational_behavior')">
+            Syllabus
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- SUBJECT 2 -->
+
+<div class="subject-card">
+
+    <div class="subject-header">
+
+        <h2>Professional Elective-VI</h2>
+
+        <p>Choose your elective subject</p>
+
+    </div>
+
+    <div class="subject-actions">
+
+        <button
+            type="button"
+            class="elective-btn"
+            onclick="location.href='professional_electives.html'">
+
+            View Electives
+
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- SUBJECT 3 -->
+
+<div class="subject-card">
+
+    <div class="subject-header">
+
+        <h2>Open Elective-III</h2>
+
+        <p>Choose your open elective subject</p>
+
+    </div>
+
+    <div class="subject-actions">
+
+        <button
+            type="button"
+            class="elective-btn"
+            onclick="location.href='professional_electives.html'">
+
+            View Electives
+
+        </button>
+
+    </div>
+
+</div>
+</div>
+
+<!-- TOTAL SUBJECTS -->
+
+<div class="total">
+<h3>Total Subjects: 3</h3>
+</div>
+
+</div>
+
+<script>
+
+/* OPEN STUDY MATERIALS */
+
+function openMaterial(type, subject) {
+
+    const pages = {
+        notes: "notes.html",
+        textbook: "textbook.html",
+        lqa: "lqa.html",
+        sqa: "sqa.html",
+        syllabus: "syllabus.html"
+    };
+
+    const page = pages[type];
+
+    if (page) {
+
+        window.location.href =
+            page + "?subject=" + encodeURIComponent(subject);
+
+    }
+
+}
+
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>II Year I Semester - Study Materials</title>
+
+<style>
+
+/* GENERAL RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #eaf4f5;
+    padding: 20px;
+}
+
+/* MAIN CONTAINER */
+
+.total {
+    width: 100%;
+    max-width: 1500px;
+    min-height: 100vh;
+    margin: auto;
+    position: relative;
+    overflow: hidden;
+    border-radius: 20px;
+    background: #080b24;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.2);
+}
+
+/* =================================
+   RAINY VILLAGE SCENE
+================================= */
+
+.village-scene {
+    position: relative;
+    width: 100%;
+    height: 380px;
+    overflow: hidden;
+    background: linear-gradient(
+        to bottom,
+        #536d83,
+        #9eb6c1 55%,
+        #527b58
+    );
+}
+
+/* CLOUDS */
+
+.cloud {
+    position: absolute;
+    width: 130px;
+    height: 35px;
+    background: #dce5e9;
+    border-radius: 50px;
+    opacity: 0.85;
+    animation: cloud-move 30s linear infinite;
+}
+
+.cloud::before,
+.cloud::after {
+    content: "";
+    position: absolute;
+    background: #dce5e9;
+    border-radius: 50%;
+}
+
+.cloud::before {
+    width: 55px;
+    height: 55px;
+    top: -25px;
+    left: 20px;
+}
+
+.cloud::after {
+    width: 65px;
+    height: 60px;
+    top: -30px;
+    right: 15px;
+}
+
+.cloud1 {
+    top: 45px;
+    left: -150px;
+}
+
+.cloud2 {
+    top: 90px;
+    left: -300px;
+    animation-delay: -12s;
+}
+
+.cloud3 {
+    top: 25px;
+    left: -250px;
+    animation-delay: -20s;
+}
+
+@keyframes cloud-move {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(1700px);
+    }
+}
+
+/* DISTANT HILLS */
+
+.hill {
+    position: absolute;
+    bottom: 100px;
+    width: 400px;
+    height: 160px;
+    background: #527b57;
+    border-radius: 50% 50% 0 0;
+}
+
+.hill1 {
+    left: -80px;
+}
+
+.hill2 {
+    left: 300px;
+    height: 130px;
+    background: #416b4b;
+}
+
+.hill3 {
+    right: -100px;
+    height: 180px;
+    background: #527b57;
+}
+
+/* VILLAGE GROUND */
+
+.ground {
+    position: absolute;
+    bottom: 75px;
+    left: 0;
+    width: 100%;
+    height: 100px;
+    background: linear-gradient(
+        to bottom,
+        #648c55,
+        #365d37
+    );
+    z-index: 2;
+}
+
+/* VILLAGE HOUSES */
+
+.house {
+    position: absolute;
+    bottom: 150px;
+    width: 95px;
+    height: 65px;
+    background: #d6a36e;
+    border: 3px solid #79543b;
+    z-index: 2;
+}
+
+.house::before {
+    content: "";
+    position: absolute;
+    top: -35px;
+    left: -12px;
+    width: 110px;
+    height: 45px;
+    background: #753e35;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.house::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 35px;
+    width: 22px;
+    height: 40px;
+    background: #65432f;
+}
+
+.house1 {
+    left: 5%;
+}
+
+.house2 {
+    left: 75%;
+    transform: scale(0.85);
+}
+
+/* HOUSE WINDOWS */
+
+.window {
+    position: absolute;
+    top: 12px;
+    left: 10px;
+    width: 18px;
+    height: 18px;
+    background: #a9d8e5;
+    border: 2px solid #65432f;
+}
+
+/* TREES */
+
+.tree {
+    position: absolute;
+    bottom: 145px;
+    z-index: 3;
+    font-size: 65px;
+    transform-origin: bottom center;
+    animation: tree-sway 3s ease-in-out infinite alternate;
+}
+
+.tree1 {
+    left: 25%;
+}
+
+.tree2 {
+    right: 25%;
+    animation-delay: -1s;
+}
+
+@keyframes tree-sway {
+    from {
+        transform: rotate(-3deg);
+    }
+
+    to {
+        transform: rotate(3deg);
+    }
+}
+
+/* =================================
+   CHILDREN PLAYING FOOTBALL
+================================= */
+
+.playground {
+    position: absolute;
+    bottom: 95px;
+    left: 35%;
+    width: 300px;
+    height: 110px;
+    z-index: 5;
+}
+
+.child {
+    position: absolute;
+    bottom: 0;
+    font-size: 43px;
+    animation: child-run 1.5s ease-in-out infinite alternate;
+}
+
+.child1 {
+    left: 0;
+}
+
+.child2 {
+    right: 0;
+    animation-delay: -0.8s;
+}
+
+@keyframes child-run {
+    from {
+        transform: translateY(45px) rotate(-5deg);
+    }
+
+    to {
+        transform: translateY(0px) rotate(5deg);
+    }
+}
+
+/* FOOTBALL */
+
+.football {
+    position: absolute;
+    left: 45%;
+    bottom: 10px;
+    font-size: 28px;
+    animation: ball-move 2s ease-in-out infinite alternate;
+}
+
+@keyframes ball-move {
+    from {
+        transform: translateX(-30px) rotate(0deg);
+    }
+
+    to {
+        transform: translateX(40px) rotate(360deg);
+    }
+}
+
+/* =================================
+   PEOPLE WALKING WITH UMBRELLAS
+================================= */
+
+.walker {
+    position: absolute;
+    bottom: 105px;
+    z-index: 6;
+    font-size: 40px;
+    animation: walking 12s linear infinite;
+}
+
+.walker1 {
+    left: -60px;
+    animation-duration: 15s;
+}
+
+.walker2 {
+    left: -100px;
+    animation-duration: 19s;
+    animation-delay: -8s;
+}
+
+@keyframes walking {
+    from {
+        transform: translateX(1600px);
+    }
+
+    to {
+        transform: translateX(0);
+    }
+}
+
+/* =================================
+   RIVER FLOWING INTO OCEAN
+================================= */
+
+.river {
+    position: absolute;
+    bottom: 60px;
+    right: 20%;
+    width: 240px;
+    height: 150px;
+    z-index: 3;
+
+    background:
+        repeating-linear-gradient(
+            0deg,
+            #49c8df 0px,
+            #49c8df 12px,
+            #91e4ef 15px,
+            #279bbd 22px
+        );
+
+    clip-path: polygon(
+        30% 0,
+        70% 0,
+        65% 25%,
+        90% 45%,
+        100% 100%,
+        0 100%,
+        10% 45%,
+        35% 25%
+    );
+
+    animation: river-flow 2s linear infinite;
+}
+
+@keyframes river-flow {
+    from {
+        background-position: 0 0;
+    }
+
+    to {
+        background-position: 0 45px;
+    }
+}
+
+/* =================================
+   OCEAN
+================================= */
+
+.ocean {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 85px;
+    z-index: 4;
+    overflow: hidden;
+
+    background: linear-gradient(
+        to bottom,
+        #00b4d8,
+        #0077a8,
+        #00334d
+    );
+}
+
+/* OCEAN WAVES */
+
+.wave {
+    position: absolute;
+    top: -35px;
+    left: -50%;
+    width: 200%;
+    height: 65px;
+    border-radius: 45%;
+    background: rgba(255,255,255,0.35);
+    animation: wave-move 7s linear infinite;
+}
+
+.wave2 {
+    top: -20px;
+    opacity: 0.4;
+    animation-duration: 10s;
+    animation-direction: reverse;
+}
+
+@keyframes wave-move {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* =================================
+   FALLING RAIN
+================================= */
+
+.rain {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    pointer-events: none;
+
+    background-image:
+        repeating-linear-gradient(
+            105deg,
+            transparent 0px,
+            transparent 18px,
+            rgba(255,255,255,0.65) 19px,
+            transparent 21px
+        );
+
+    background-size: 35px 100px;
+
+    animation: rainfall 0.45s linear infinite;
+}
+
+@keyframes rainfall {
+    from {
+        background-position: 0 0;
+    }
+
+    to {
+        background-position: -35px 100px;
+    }
+}
+
+/* =================================
+   MAIN CONTENT
+================================= */
+
+.table-wrapper {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    min-height: 50vh;
+    padding: 25px;
+
+    background: linear-gradient(
+        135deg,
+        #f1f7ff,
+        #e6f0ff
+    );
+}
+
+/* PAGE HEADING */
+
+.page-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px;
+    margin-bottom: 25px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+
+    animation: heading-entry 1s ease-out;
+}
+
+@keyframes heading-entry {
+    from {
+        opacity: 0;
+        transform: translateY(-40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* HEADING BUTTONS */
+
+.r1 {
+    border-radius: 10px;
+    width: 120px;
+    height: 35px;
+    background: #263778;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+.r2 {
+    border-radius: 10px;
+    width: 100px;
+    height: 35px;
+    background: #e5e5e5;
+    border: none;
+    cursor: pointer;
+}
+
+/* SUBJECT GRID */
+
+.subjects-container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    padding: 10px;
+}
+
+/* SUBJECT CARD */
+
+.subject-card {
+    width: 100%;
+    min-width: 0;
+    background: white;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+
+    opacity: 0;
+
+    animation: card-entry 0.8s ease forwards;
+
+    transition:
+        transform 0.4s ease,
+        box-shadow 0.4s ease;
+}
+
+.subject-card:nth-child(1) {
+    animation-delay: 0.2s;
+}
+
+.subject-card:nth-child(2) {
+    animation-delay: 0.4s;
+}
+
+.subject-card:nth-child(3) {
+    animation-delay: 0.6s;
+}
+
+.subject-card:nth-child(4) {
+    animation-delay: 0.8s;
+}
+
+.subject-card:nth-child(5) {
+    animation-delay: 1s;
+}
+
+@keyframes card-entry {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.subject-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+}
+
+/* SUBJECT HEADER */
+
+.subject-header {
+    padding: 25px 15px;
+    text-align: center;
+    background: #eee782;
+}
+
+.subject-header h3 {
+    color: #263778;
+    font-size: 19px;
+    min-height: 25px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* SUBJECT BUTTONS */
+
+.subject-actions {
+    background: white;
+    padding: 15px;
+
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.action-btn {
+    min-width: 0;
+    height: 38px;
+    border: none;
+    border-radius: 10px;
+    color: white;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.action-btn:hover {
+    transform: scale(1.06);
+    filter: brightness(1.1);
+    box-shadow: 0 5px 12px rgba(0,0,0,0.2);
+}
+
+.action-btn:active {
+    transform: scale(0.95);
+}
+
+/* BUTTON COLORS */
+
+.notes {
+    background: #6243e2;
+}
+
+.textbook {
+    background: #f07824;
+}
+
+.lqa {
+    background: #2b4ce2;
+}
+
+.sqa {
+    background: #159b76;
+}
+
+/* =================================
+   TABLET RESPONSIVE
+================================= */
+
+@media (max-width: 900px) {
+
+    .subjects-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .village-scene {
+        height: 330px;
+    }
+
+    .playground {
+        left: 30%;
+        transform: scale(0.8);
+        transform-origin: bottom left;
+    }
+}
+
+/* =================================
+   MOBILE RESPONSIVE
+================================= */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 8px;
+    }
+
+    .village-scene {
+        height: 280px;
+    }
+
+    .house {
+        transform: scale(0.65);
+        transform-origin: bottom left;
+    }
+
+    .house2 {
+        transform: scale(0.6);
+    }
+
+    .tree {
+        font-size: 45px;
+    }
+
+    .playground {
+        left: 30%;
+        bottom: 90px;
+        transform: scale(0.65);
+        transform-origin: bottom left;
+    }
+
+    .walker {
+        font-size: 30px;
+        bottom: 95px;
+    }
+
+    .river {
+        width: 150px;
+        height: 100px;
+        right: 15%;
+    }
+
+    .table-wrapper {
+        padding: 12px;
+    }
+
+    .subjects-container {
+        grid-template-columns: 1fr;
+        padding: 5px;
+        gap: 18px;
+    }
+
+    .subject-actions {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="total">
+
+    <!-- RAINY VILLAGE SCENE -->
+
+    <div class="village-scene">
+
+        <!-- CLOUDS -->
+
+        <div class="cloud cloud1"></div>
+        <div class="cloud cloud2"></div>
+        <div class="cloud cloud3"></div>
+
+        <!-- HILLS -->
+
+        <div class="hill hill1"></div>
+        <div class="hill hill2"></div>
+        <div class="hill hill3"></div>
+
+        <!-- VILLAGE HOUSES -->
+
+        <div class="house house1">
+            <div class="window"></div>
+        </div>
+
+        <div class="house house2">
+            <div class="window"></div>
+        </div>
+
+        <!-- TREES -->
+
+        <div class="tree tree1">🌳</div>
+        <div class="tree tree2">🌴</div>
+
+        <!-- GROUND -->
+
+        <div class="ground"></div>
+
+        <!-- CHILDREN PLAYING FOOTBALL -->
+
+        <div class="playground">
+
+            <div class="child child1">🧒</div>
+
+            <div class="football">⚽</div>
+
+            <div class="child child2">🧒</div>
+
+        </div>
+
+        <!-- PEOPLE WALKING WITH UMBRELLAS -->
+
+        <div class="walker walker1">🚶‍♂️☂️</div>
+
+        <div class="walker walker2">🚶‍♀️☂️</div>
+
+        <!-- RIVER -->
+
+        <div class="river"></div>
+
+        <!-- OCEAN -->
+
+        <div class="ocean">
+
+            <div class="wave"></div>
+
+            <div class="wave wave2"></div>
+
+        </div>
+
+        <!-- FALLING RAIN -->
+
+        <div class="rain"></div>
+
+    </div>
+
+
+    <!-- SUBJECTS SECTION -->
+
+    <div class="table-wrapper">
+
+        <div class="page-title">
+
+            <button class="r1">All Subjects</button>
+
+            <button class="r2">Semester 1</button>
+
+        </div>
+
+        <div class="subjects-container">
+
+            <!-- SUBJECT 1 -->
+
+            <div class="subject-card">
+
+                <div class="subject-header">
+                    <h3>Digital Electronics</h3>
+                </div>
+
+                <div class="subject-actions">
+
+                    <button class="action-btn notes">Notes</button>
+                    <button class="action-btn textbook">Textbook</button>
+                    <button class="action-btn lqa">LQA</button>
+                    <button class="action-btn sqa">SQA</button>
+
+                </div>
+
+            </div>
+
+            <!-- SUBJECT 2 -->
+
+            <div class="subject-card">
+
+                <div class="subject-header">
+                    <h3>Data Structures</h3>
+                </div>
+
+                <div class="subject-actions">
+
+                    <button class="action-btn notes">Notes</button>
+                    <button class="action-btn textbook">Textbook</button>
+                    <button class="action-btn lqa">LQA</button>
+                    <button class="action-btn sqa">SQA</button>
+
+                </div>
+
+            </div>
+
+            <!-- SUBJECT 3 -->
+
+            <div class="subject-card">
+
+                <div class="subject-header">
+                    <h3>Computer Oriented Statistical Methods</h3>
+                </div>
+
+                <div class="subject-actions">
+
+                    <button class="action-btn notes">Notes</button>
+                    <button class="action-btn textbook">Textbook</button>
+                    <button class="action-btn lqa">LQA</button>
+                    <button class="action-btn sqa">SQA</button>
+
+                </div>
+
+            </div>
+
+            <!-- SUBJECT 4 -->
+
+            <div class="subject-card">
+
+                <div class="subject-header">
+                    <h3>Computer Organization and Architecture</h3>
+                </div>
+
+                <div class="subject-actions">
+
+                    <button class="action-btn notes">Notes</button>
+                    <button class="action-btn textbook">Textbook</button>
+                    <button class="action-btn lqa">LQA</button>
+                    <button class="action-btn sqa">SQA</button>
+
+                </div>
+
+            </div>
+
+            <!-- SUBJECT 5 -->
+
+            <div class="subject-card">
+
+                <div class="subject-header">
+                    <h3>Object Oriented Programming through Java</h3>
+                </div>
+
+                <div class="subject-actions">
+
+                    <button class="action-btn notes">Notes</button>
+                    <button class="action-btn textbook">Textbook</button>
+                    <button class="action-btn lqa">LQA</button>
+                    <button class="action-btn sqa">SQA</button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

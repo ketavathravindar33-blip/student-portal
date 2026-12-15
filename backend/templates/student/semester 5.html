@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>III Year I Semester</title>
+
+<style>
+
+    /* GENERAL RESET */
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        padding: 30px;
+        min-height: 100vh;
+    }
+
+    /* MAIN CONTAINER */
+
+    .container {
+        max-width: 1200px;
+        margin: auto;
+        background: rgba(255, 255, 255, 0.95);
+        padding: 25px;
+        border-radius: 18px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    /* PAGE TITLE */
+
+    .page-title {
+        text-align: center;
+        color: #333;
+        font-size: 32px;
+        margin-bottom: 10px;
+        animation: titleAnimation 1s ease;
+    }
+
+    .subtitle {
+        text-align: center;
+        color: #666;
+        margin-bottom: 25px;
+    }
+
+    @keyframes titleAnimation {
+        from {
+            opacity: 0;
+            transform: translateY(-40px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* ANIMATED ROAD BACKGROUND */
+
+    .forest {
+        position: relative;
+        width: 100%;
+        height: 280px;
+        overflow: hidden;
+        border-radius: 15px;
+        margin-bottom: 25px;
+
+        background: linear-gradient(
+            to bottom,
+            #87ceeb 0%,
+            #d4f1f9 45%,
+            #7cba55 45%,
+            #4caf50 65%,
+            #777 65%,
+            #777 100%
+        );
+    }
+
+    /* SUN */
+
+    .sun {
+        position: absolute;
+        top: 25px;
+        right: 100px;
+        width: 65px;
+        height: 65px;
+        border-radius: 50%;
+        background: #ffd700;
+
+        box-shadow: 0 0 30px #ffcc00;
+
+        animation: sunGlow 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes sunGlow {
+        from {
+            box-shadow: 0 0 20px #ffcc00;
+        }
+
+        to {
+            box-shadow: 0 0 55px #ff9900;
+        }
+    }
+
+    /* ROAD */
+
+    .road {
+        position: absolute;
+        bottom: 0;
+        width: 100%;
+        height: 100px;
+        background: #333;
+        overflow: hidden;
+    }
+
+    /* ROAD DIVIDER */
+
+    .road::before {
+        content: "";
+        position: absolute;
+        top: 48px;
+        left: 0;
+        width: 200%;
+        height: 5px;
+
+        background: repeating-linear-gradient(
+            to right,
+            white 0px,
+            white 50px,
+            transparent 50px,
+            transparent 100px
+        );
+
+        animation: roadMove 2s linear infinite;
+    }
+
+    @keyframes roadMove {
+        from {
+            transform: translateX(0);
+        }
+
+        to {
+            transform: translateX(-100px);
+        }
+    }
+
+    /* VEHICLES */
+
+    .vehicle {
+        position: absolute;
+        font-size: 55px;
+        z-index: 5;
+        white-space: nowrap;
+    }
+
+    /* CAR 1 */
+
+    .car1 {
+        bottom: 65px;
+        right: -120px;
+        animation: moveLeft 10s linear infinite;
+    }
+
+    /* BUS */
+
+    .bus {
+        bottom: 5px;
+        right: -150px;
+        animation: moveLeft 14s linear infinite;
+        animation-delay: 2s;
+    }
+
+    /* TRUCK */
+
+    .truck {
+        bottom: 65px;
+        right: -150px;
+        animation: moveLeft 18s linear infinite;
+        animation-delay: 5s;
+    }
+
+    /* BIKE */
+
+    .bike {
+        bottom: 5px;
+        right: -120px;
+        animation: moveLeft 8s linear infinite;
+        animation-delay: 3s;
+    }
+
+    /* CAR 2 */
+
+    .car2 {
+        bottom: 65px;
+        right: -120px;
+        animation: moveLeft 13s linear infinite;
+        animation-delay: 6s;
+    }
+
+    /* RIGHT TO LEFT ANIMATION */
+
+    @keyframes moveLeft {
+        from {
+            right: -150px;
+        }
+
+        to {
+            right: 110%;
+        }
+    }
+
+    /* SUBJECT CONTAINER */
+
+    .subjects-container {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 25px;
+        padding: 10px;
+    }
+
+    /* SUBJECT CARD */
+
+    .subject-card {
+        background: white;
+        border-radius: 15px;
+        overflow: hidden;
+
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
+
+        transition: transform 0.3s ease,
+                    box-shadow 0.3s ease;
+
+        animation: cardEntry 0.8s ease forwards;
+    }
+
+    .subject-card:hover {
+        transform: translateY(-8px);
+
+        box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    @keyframes cardEntry {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* SUBJECT HEADING */
+
+    .subject-header {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        padding: 20px;
+        text-align: center;
+    }
+
+    .subject-header h2 {
+        font-size: 19px;
+        margin-bottom: 8px;
+    }
+
+    .subject-header p {
+        font-size: 14px;
+    }
+
+    /* SUBJECT BUTTONS */
+
+    .subject-actions {
+        background: white;
+        padding: 15px;
+
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .subject-actions button {
+        padding: 12px 5px;
+        border: none;
+        border-radius: 8px;
+
+        background: #667eea;
+        color: white;
+
+        font-size: 13px;
+        cursor: pointer;
+
+        transition: background 0.3s ease,
+                    transform 0.3s ease;
+    }
+
+    .subject-actions button:hover {
+        background: #4b55b8;
+        transform: scale(1.05);
+    }
+
+    /* ELECTIVE BUTTON */
+
+    .elective-btn {
+        grid-column: 1 / -1;
+        background: #11998e !important;
+    }
+
+    .elective-btn:hover {
+        background: #087f75 !important;
+    }
+
+    /* TOTAL SUBJECTS */
+
+    .total {
+        text-align: center;
+        margin-top: 25px;
+        font-size: 18px;
+        color: #444;
+    }
+
+    /* BACK BUTTON */
+
+    .back-btn {
+        display: block;
+        margin: 25px auto 0;
+        padding: 12px 30px;
+
+        border: none;
+        border-radius: 8px;
+
+        background: #333;
+        color: white;
+
+        font-size: 15px;
+        cursor: pointer;
+
+        transition: background 0.3s ease;
+    }
+
+    .back-btn:hover {
+        background: #555;
+    }
+
+    /* TABLET RESPONSIVE */
+
+    @media (max-width: 900px) {
+
+        body {
+            padding: 15px;
+        }
+
+        .forest {
+            height: 250px;
+        }
+
+        .subjects-container {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+    }
+
+    /* MOBILE RESPONSIVE */
+
+    @media (max-width: 600px) {
+
+        body {
+            padding: 10px;
+        }
+
+        .container {
+            padding: 15px;
+        }
+
+        .page-title {
+            font-size: 25px;
+        }
+
+        .forest {
+            height: 200px;
+        }
+
+        .sun {
+            right: 30px;
+            width: 45px;
+            height: 45px;
+        }
+
+        .vehicle {
+            font-size: 38px;
+        }
+
+        .subjects-container {
+            grid-template-columns: 1fr;
+            padding: 5px;
+        }
+
+        .subject-actions {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+    }
+
+    /* REDUCE ANIMATIONS WHEN REQUESTED */
+
+    @media (prefers-reduced-motion: reduce) {
+
+        *,
+        *::before,
+        *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+        }
+
+    }
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- PAGE TITLE -->
+
+    <h1 class="page-title">
+        III Year I Semester
+    </h1>
+
+    <p class="subtitle">
+        Select a subject to access study materials.
+    </p>
+
+
+    <!-- ANIMATED ROAD BACKGROUND -->
+
+    <div class="forest">
+
+        <div class="sun"></div>
+
+        <div class="road"></div>
+
+        <!-- VEHICLES -->
+
+        <div class="vehicle car1">🚗</div>
+
+        <div class="vehicle bus">🚌</div>
+
+        <div class="vehicle truck">🚚</div>
+
+        <div class="vehicle bike">🏍️</div>
+
+        <div class="vehicle car2">🚙</div>
+
+    </div>
+
+
+    <!-- SUBJECT CARDS -->
+
+    <div class="subjects-container">
+
+        <!-- SUBJECT 1 -->
+
+        <div class="subject-card">
+
+            <div class="subject-header">
+
+                <h2>Design and Analysis of Algorithms</h2>
+
+                <p>CS501PC</p>
+
+            </div>
+
+            <div class="subject-actions">
+
+                <button>Notes</button>
+
+                <button>Textbook</button>
+
+                <button>LQA</button>
+
+                <button>SQA</button>
+
+            </div>
+
+        </div>
+
+
+        <!-- SUBJECT 2 -->
+
+        <div class="subject-card">
+
+            <div class="subject-header">
+
+                <h2>Computer Networks</h2>
+
+                <p>CS502PC</p>
+
+            </div>
+
+            <div class="subject-actions">
+
+                <button>Notes</button>
+
+                <button>Textbook</button>
+
+                <button>LQA</button>
+
+                <button>SQA</button>
+
+            </div>
+
+        </div>
+
+
+        <!-- SUBJECT 3 -->
+
+        <div class="subject-card">
+
+            <div class="subject-header">
+
+                <h2>DevOps</h2>
+
+                <p>CS503PC</p>
+
+            </div>
+
+            <div class="subject-actions">
+
+                <button>Notes</button>
+
+                <button>Textbook</button>
+
+                <button>LQA</button>
+
+                <button>SQA</button>
+
+            </div>
+
+        </div>
+
+
+        <!-- SUBJECT 4 -->
+
+        <div class="subject-card">
+
+            <div class="subject-header">
+
+                <h2>Professional Elective-I</h2>
+
+                <p>Choose your elective subject</p>
+
+            </div>
+
+            <div class="subject-actions">
+
+                <button class="elective-btn"
+                    onclick="location.href='professional_electives.html'">
+
+                    View Electives
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- SUBJECT 5 -->
+
+        <div class="subject-card">
+
+            <div class="subject-header">
+
+                <h2>Professional Elective-II</h2>
+
+                <p>Choose your elective subject</p>
+
+            </div>
+
+            <div class="subject-actions">
+
+                <button class="elective-btn"
+                    onclick="location.href='professional_electives.html'">
+
+                    View Electives
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- TOTAL SUBJECTS -->
+
+    <div class="total">
+
+        <h3>Total Subjects: 5</h3>
+
+    </div>
+
+
+    <!-- BACK BUTTON -->
+
+    <button class="back-btn" onclick="history.back()">
+
+        ← Back
+
+    </button>
+
+</div>
+
+</body>
+
+</html>

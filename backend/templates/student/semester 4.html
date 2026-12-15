@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>II Year II Semester - Study Materials</title>
+
+<style>
+
+/* GENERAL RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #eaf4f5;
+    padding: 20px;
+}
+
+/* MAIN CONTAINER */
+
+.total {
+    width: 100%;
+    max-width: 1500px;
+    min-height: 100vh;
+    margin: auto;
+    position: relative;
+    overflow: hidden;
+    border-radius: 20px;
+    background: #080b24;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.2);
+}
+
+/* =================================
+   STUDENTS PLAYING GROUND
+================================= */
+
+.playground-scene {
+    position: relative;
+    width: 100%;
+    height: 380px;
+    overflow: hidden;
+
+    background: linear-gradient(
+        to bottom,
+        #70c5f5,
+        #c4e9f7 65%,
+        #80b95d 66%
+    );
+}
+
+/* SUN */
+
+.sun {
+    position: absolute;
+    top: 35px;
+    right: 12%;
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle,
+        #fff7ad,
+        #ffd700,
+        #ff9900
+    );
+
+    box-shadow: 0 0 40px 15px rgba(255,215,0,0.4);
+
+    animation: sun-glow 3s ease-in-out infinite alternate;
+}
+
+@keyframes sun-glow {
+    from {
+        box-shadow: 0 0 20px 5px rgba(255,215,0,0.4);
+    }
+
+    to {
+        box-shadow: 0 0 50px 20px rgba(255,215,0,0.7);
+    }
+}
+
+/* CLOUDS */
+
+.cloud {
+    position: absolute;
+    width: 120px;
+    height: 35px;
+    background: white;
+    border-radius: 50px;
+    opacity: 0.9;
+    animation: cloud-move 25s linear infinite;
+}
+
+.cloud::before,
+.cloud::after {
+    content: "";
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+}
+
+.cloud::before {
+    width: 50px;
+    height: 50px;
+    top: -22px;
+    left: 15px;
+}
+
+.cloud::after {
+    width: 65px;
+    height: 60px;
+    top: -30px;
+    right: 15px;
+}
+
+.cloud1 {
+    top: 75px;
+    left: -150px;
+}
+
+.cloud2 {
+    top: 135px;
+    left: -300px;
+    animation-delay: -10s;
+}
+
+.cloud3 {
+    top: 45px;
+    left: -250px;
+    animation-delay: -18s;
+}
+
+@keyframes cloud-move {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(1700px);
+    }
+}
+
+/* TREES */
+
+.tree-line {
+    position: absolute;
+    bottom: 105px;
+    width: 100%;
+    height: 100px;
+
+    background: linear-gradient(
+        to bottom,
+        transparent,
+        #57934d
+    );
+}
+
+.tree {
+    position: absolute;
+    bottom: 115px;
+    z-index: 2;
+    font-size: 65px;
+    transform-origin: bottom center;
+    animation: tree-sway 3s ease-in-out infinite alternate;
+}
+
+.tree1 {
+    left: 5%;
+}
+
+.tree2 {
+    left: 25%;
+    animation-delay: -1s;
+}
+
+.tree3 {
+    right: 5%;
+    animation-delay: -2s;
+}
+
+.tree4 {
+    right: 25%;
+    font-size: 55px;
+}
+
+@keyframes tree-sway {
+    from {
+        transform: rotate(-4deg);
+    }
+
+    to {
+        transform: rotate(4deg);
+    }
+}
+
+/* PLAYGROUND */
+
+.ground {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 145px;
+    z-index: 3;
+
+    background: linear-gradient(
+        to bottom,
+        #66ad4c,
+        #347c35,
+        #235e2d
+    );
+}
+
+/* FIELD LINES */
+
+.field-line {
+    position: absolute;
+    left: 5%;
+    bottom: 15px;
+    width: 90%;
+    height: 110px;
+    border: 3px solid rgba(255,255,255,0.7);
+    border-radius: 10px;
+}
+
+.field-line::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    height: 100%;
+    border-left: 3px solid rgba(255,255,255,0.7);
+}
+
+.field-line::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 45px;
+    height: 45px;
+    border: 3px solid rgba(255,255,255,0.7);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* STUDENTS RUNNING */
+
+.student {
+    position: absolute;
+    bottom: 110px;
+    z-index: 5;
+    font-size: 48px;
+    animation: student-run 1s ease-in-out infinite alternate;
+}
+
+.student1 {
+    left: 15%;
+}
+
+.student2 {
+    left: 38%;
+    animation-delay: -0.5s;
+}
+
+.student3 {
+    left: 65%;
+    animation-delay: -0.8s;
+}
+
+.student4 {
+    left: 82%;
+    animation-delay: -0.3s;
+}
+
+@keyframes student-run {
+    from {
+        transform: translateY(0) rotate(-8deg);
+    }
+
+    to {
+        transform: translateY(-13px) rotate(8deg);
+    }
+}
+
+/* FOOTBALL */
+
+.football {
+    position: absolute;
+    bottom: 125px;
+    left: 48%;
+    z-index: 6;
+    font-size: 30px;
+    animation: football-move 2s ease-in-out infinite alternate;
+}
+
+@keyframes football-move {
+    from {
+        transform: translate(-40px, 0) rotate(0deg);
+    }
+
+    to {
+        transform: translate(60px, -15px) rotate(360deg);
+    }
+}
+
+/* WALKING STUDENTS */
+
+.walking-student {
+    position: absolute;
+    bottom: 110px;
+    left: -60px;
+    z-index: 5;
+    font-size: 40px;
+    animation: student-walk 18s linear infinite;
+}
+
+.walking-student2 {
+    animation-duration: 22s;
+    animation-delay: -9s;
+}
+
+@keyframes student-walk {
+    from {
+        transform: translateX(1600px);
+    }
+
+    to {
+        transform: translateX(0);
+    }
+}
+
+/* =================================
+   SUBJECTS SECTION
+================================= */
+
+.table-wrapper {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    min-height: 50vh;
+    padding: 25px;
+
+    background: linear-gradient(
+        135deg,
+        #f1f7ff,
+        #e6f0ff
+    );
+}
+
+/* PAGE HEADING */
+
+.page-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px;
+    margin-bottom: 25px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+
+    animation: heading-entry 1s ease-out;
+}
+
+@keyframes heading-entry {
+    from {
+        opacity: 0;
+        transform: translateY(-40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* HEADING BUTTONS */
+
+.r1 {
+    border-radius: 10px;
+    width: 120px;
+    height: 35px;
+    background: #263778;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+.r2 {
+    border-radius: 10px;
+    width: 110px;
+    height: 35px;
+    background: #e5e5e5;
+    border: none;
+    cursor: pointer;
+}
+
+/* SUBJECT GRID */
+
+.subjects-container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    padding: 10px;
+}
+
+/* SUBJECT CARD */
+
+.subject-card {
+    width: 100%;
+    min-width: 0;
+    background: white;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+
+    opacity: 0;
+
+    animation: card-entry 0.8s ease forwards;
+
+    transition:
+        transform 0.4s ease,
+        box-shadow 0.4s ease;
+}
+
+.subject-card:nth-child(1) {
+    animation-delay: 0.2s;
+}
+
+.subject-card:nth-child(2) {
+    animation-delay: 0.4s;
+}
+
+.subject-card:nth-child(3) {
+    animation-delay: 0.6s;
+}
+
+.subject-card:nth-child(4) {
+    animation-delay: 0.8s;
+}
+
+.subject-card:nth-child(5) {
+    animation-delay: 1s;
+}
+
+@keyframes card-entry {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.subject-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+}
+
+/* SUBJECT HEADER */
+
+.subject-header {
+    padding: 25px 15px;
+    text-align: center;
+    background: #eee782;
+}
+
+.subject-header h3 {
+    color: #263778;
+    font-size: 19px;
+    min-height: 25px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* SUBJECT BUTTONS */
+
+.subject-actions {
+    background: white;
+    padding: 15px;
+
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.action-btn {
+    min-width: 0;
+    height: 38px;
+    border: none;
+    border-radius: 10px;
+    color: white;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+.action-btn:hover {
+    transform: scale(1.06);
+    filter: brightness(1.1);
+    box-shadow: 0 5px 12px rgba(0,0,0,0.2);
+}
+
+.action-btn:active {
+    transform: scale(0.95);
+}
+
+/* BUTTON COLORS */
+
+.notes {
+    background: #6243e2;
+}
+
+.textbook {
+    background: #f07824;
+}
+
+.lqa {
+    background: #2b4ce2;
+}
+
+.sqa {
+    background: #159b76;
+}
+
+/* TOTAL SUBJECTS */
+
+.subject-count {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 17px;
+    font-weight: bold;
+    color: #263778;
+}
+
+/* BACK BUTTON */
+
+.back {
+    display: block;
+    margin: 25px auto 0;
+    padding: 11px 25px;
+    background: #263778;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.back:hover {
+    background: #4c56c5;
+    transform: translateY(-3px);
+}
+
+/* =================================
+   TABLET RESPONSIVE
+================================= */
+
+@media (max-width: 900px) {
+
+    .playground-scene {
+        height: 330px;
+    }
+
+    .student {
+        font-size: 38px;
+    }
+
+    .tree {
+        font-size: 50px;
+    }
+
+    .subjects-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+/* =================================
+   MOBILE RESPONSIVE
+================================= */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 8px;
+    }
+
+    .playground-scene {
+        height: 280px;
+    }
+
+    .table-wrapper {
+        padding: 12px;
+    }
+
+    .subjects-container {
+        grid-template-columns: 1fr;
+        padding: 5px;
+        gap: 18px;
+    }
+
+    .subject-header {
+        padding: 20px 12px;
+    }
+
+    .subject-header h3 {
+        font-size: 17px;
+    }
+
+    .subject-actions {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .student {
+        font-size: 30px;
+        bottom: 100px;
+    }
+
+    .football {
+        bottom: 115px;
+        font-size: 23px;
+    }
+
+    .tree {
+        font-size: 40px;
+        bottom: 110px;
+    }
+
+    .ground {
+        height: 120px;
+    }
+
+    .field-line {
+        height: 90px;
+    }
+
+    .walking-student {
+        font-size: 30px;
+        bottom: 100px;
+    }
+
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="total">
+
+<!-- =================================
+     STUDENTS PLAYING ANIMATION
+================================== -->
+
+<div class="playground-scene">
+
+    <!-- SUN -->
+
+    <div class="sun"></div>
+
+    <!-- CLOUDS -->
+
+    <div class="cloud cloud1"></div>
+    <div class="cloud cloud2"></div>
+    <div class="cloud cloud3"></div>
+
+    <!-- TREES -->
+
+    <div class="tree tree1">🌳</div>
+    <div class="tree tree2">🌴</div>
+    <div class="tree tree3">🌳</div>
+    <div class="tree tree4">🌲</div>
+
+    <!-- TREE BACKGROUND -->
+
+    <div class="tree-line"></div>
+
+    <!-- PLAYGROUND -->
+
+    <div class="ground">
+        <div class="field-line"></div>
+    </div>
+
+    <!-- STUDENTS PLAYING -->
+
+    <div class="student student1">🏃‍♂️</div>
+    <div class="student student2">🏃</div>
+    <div class="student student3">🏃‍♀️</div>
+    <div class="student student4">🧍</div>
+
+    <!-- FOOTBALL -->
+
+    <div class="football">⚽</div>
+
+    <!-- WALKING STUDENTS -->
+
+    <div class="walking-student">🚶‍♂️</div>
+    <div class="walking-student walking-student2">🚶‍♀️</div>
+
+</div>
+
+
+<!-- =================================
+     SUBJECTS SECTION
+================================== -->
+
+<div class="table-wrapper">
+
+    <!-- PAGE HEADING -->
+
+    <div class="page-title">
+
+        <button class="r1">All Subjects</button>
+
+        <button class="r2">Semester 2</button>
+
+    </div>
+
+
+    <!-- SUBJECT CARDS -->
+
+    <div class="subjects-container">
+
+        <!-- SUBJECT 1 -->
+
+        <div class="subject-card">
+
+            <div class="subject-header">
+                <h3>Discrete Mathematics</h3>
+            </div>
+
+            <div class="subject-actions">
+
+                <button class="action-btn notes">Notes</button>
+                <button class="action-btn textbook">Textbook</button>
+                <button class="action-btn lqa">LQA</button>
+                <button class="action-btn sqa">SQA</button>
+
+            </div>
+
+        </div>
+
+
+        <!-- SUBJECT 2 -->
+
+        <div class="subject-card">
+
+            <div class="subject-header">
+                <h3>Business Economics & Financial Analysis</h3>
+            </div>
+
+            <div class="subject-actions">
+
+                <button class="action-btn notes">Notes</button>
+                <button class="action-btn textbook">Textbook</button>
+                <button class="action-btn lqa">LQA</button>
+                <button class="action-btn sqa">SQA</button>
+
+            </div>
+
+        </div>
+
+
+        <!-- SUBJECT 3 -->
+
+        <div class="subject-card">
+
+            <div class="subject-header">
+                <h3>Operating Systems</h3>
+            </div>
+
+            <div class="subject-actions">
+
+                <button class="action-btn notes">Notes</button>
+                <button class="action-btn textbook">Textbook</button>
+                <button class="action-btn lqa">LQA</button>
+                <button class="action-btn sqa">SQA</button>
+
+            </div>
+
+        </div>
+
+
+        <!-- SUBJECT 4 -->
+
+        <div class="subject-card">
+
+            <div class="subject-header">
+                <h3>Database Management Systems</h3>
+            </div>
+
+            <div class="subject-actions">
+
+                <button class="action-btn notes">Notes</button>
+                <button class="action-btn textbook">Textbook</button>
+                <button class="action-btn lqa">LQA</button>
+                <button class="action-btn sqa">SQA</button>
+
+            </div>
+
+        </div>
+
+
+        <!-- SUBJECT 5 -->
+
+        <div class="subject-card">
+
+            <div class="subject-header">
+                <h3>Software Engineering</h3>
+            </div>
+
+            <div class="subject-actions">
+
+                <button class="action-btn notes">Notes</button>
+                <button class="action-btn textbook">Textbook</button>
+                <button class="action-btn lqa">LQA</button>
+                <button class="action-btn sqa">SQA</button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- TOTAL SUBJECTS -->
+
+    <div class="subject-count">
+        Total Subjects: 5
+    </div>
+
+
+    <!-- BACK BUTTON -->
+
+    <button class="back" onclick="history.back()">
+        ← Back
+    </button>
+
+</div>
+
+</div>
+
+</body>
+</html>

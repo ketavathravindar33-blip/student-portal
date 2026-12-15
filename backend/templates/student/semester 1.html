@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>I Year I Semester - Study Materials</title>
+
+<style>
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: Arial, sans-serif;
+        background: #eaf4f5;
+        padding: 20px;
+    }
+
+    /* Main container */
+
+    .total {
+        width: 100%;
+        max-width: 1500px;
+        min-height: 100vh;
+        margin: auto;
+        position: relative;
+        overflow: hidden;
+        border-radius: 20px;
+        background: #dff6ff;
+        box-shadow: 0 5px 25px rgba(0,0,0,0.12);
+    }
+
+    /* Nature background */
+
+    .nature-scene {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        z-index: 0;
+
+        background: linear-gradient(
+            to bottom,
+            #70d6ff,
+            #c5f3ff 55%,
+            #eaffd0
+        );
+    }
+
+    /* Sun */
+
+    .sun {
+        position: absolute;
+        top: 8%;
+        right: 15%;
+
+        width: 100px;
+        height: 100px;
+
+        background: #ffdf70;
+        border-radius: 50%;
+
+        box-shadow: 0 0 50px 20px rgba(255,223,112,0.5);
+
+        animation: sunGlow 4s infinite alternate;
+    }
+
+    @keyframes sunGlow {
+
+        from {
+            box-shadow: 0 0 30px 10px rgba(255,223,112,0.4);
+        }
+
+        to {
+            box-shadow: 0 0 70px 30px rgba(255,223,112,0.7);
+        }
+
+    }
+
+    /* Clouds */
+
+    .cloud {
+        position: absolute;
+
+        width: 120px;
+        height: 40px;
+
+        background: white;
+        border-radius: 50px;
+
+        opacity: 0.9;
+
+        animation: cloudMove 30s linear infinite;
+    }
+
+    .cloud::before,
+    .cloud::after {
+        content: "";
+        position: absolute;
+        background: white;
+        border-radius: 50%;
+    }
+
+    .cloud::before {
+        width: 55px;
+        height: 55px;
+        top: -25px;
+        left: 20px;
+    }
+
+    .cloud::after {
+        width: 65px;
+        height: 65px;
+        top: -35px;
+        right: 15px;
+    }
+
+    .cloud1 {
+        top: 12%;
+        left: -150px;
+    }
+
+    .cloud2 {
+        top: 25%;
+        left: -300px;
+        animation-delay: 8s;
+        animation-duration: 40s;
+    }
+
+    .cloud3 {
+        top: 8%;
+        left: -200px;
+        animation-delay: 15s;
+        animation-duration: 35s;
+    }
+
+    @keyframes cloudMove {
+
+        from {
+            transform: translateX(0);
+        }
+
+        to {
+            transform: translateX(1600px);
+        }
+
+    }
+
+    /* Green hills */
+
+    .hill {
+        position: absolute;
+        bottom: -180px;
+
+        width: 750px;
+        height: 350px;
+
+        border-radius: 50%;
+    }
+
+    .hill1 {
+        left: -150px;
+        background: #7ac943;
+    }
+
+    .hill2 {
+        right: -200px;
+        bottom: -220px;
+        background: #55ad45;
+    }
+
+    .hill3 {
+        left: 35%;
+        bottom: -260px;
+        background: #369b52;
+    }
+
+    /* Butterflies */
+
+    .butterfly {
+        position: absolute;
+        top: 40%;
+        left: -50px;
+
+        font-size: 30px;
+
+        animation: butterflyMove 18s linear infinite;
+    }
+
+    .butterfly2 {
+        top: 55%;
+        animation-delay: 7s;
+    }
+
+    @keyframes butterflyMove {
+
+        0% {
+            transform: translate(0, 0) rotate(0deg);
+        }
+
+        25% {
+            transform: translate(25vw, -50px) rotate(15deg);
+        }
+
+        50% {
+            transform: translate(50vw, 30px) rotate(-15deg);
+        }
+
+        75% {
+            transform: translate(75vw, -40px) rotate(15deg);
+        }
+
+        100% {
+            transform: translate(110vw, 0) rotate(0deg);
+        }
+
+    }
+
+    /* Main content */
+
+    .table-wrapper {
+        position: relative;
+        z-index: 1;
+
+        width: 100%;
+        min-height: 100vh;
+
+        padding: 25px;
+
+        background: rgba(255,255,255,0.12);
+    }
+
+    /* Page heading */
+
+    .page-title {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+
+        padding: 15px;
+        margin-bottom: 25px;
+
+        background: rgba(255,255,255,0.85);
+        border-radius: 15px;
+
+        animation: headingEntry 1s ease-out;
+    }
+
+    @keyframes headingEntry {
+
+        from {
+            opacity: 0;
+            transform: translateY(-40px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+    }
+
+    .r1 {
+        border-radius: 10px;
+        width: 120px;
+        height: 35px;
+
+        background: #263778;
+        color: white;
+
+        border: none;
+        cursor: pointer;
+    }
+
+    .r2 {
+        border-radius: 10px;
+        width: 100px;
+        height: 35px;
+
+        background: #e5e5e5;
+
+        border: none;
+        cursor: pointer;
+    }
+
+    /* Subject grid */
+
+    .subjects-container {
+        display: grid;
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        gap: 25px;
+        padding: 10px;
+    }
+
+    /* Subject card */
+
+    .subject-card {
+        width: 100%;
+        min-width: 0;
+
+        background: rgba(255,255,255,0.92);
+
+        border-radius: 18px;
+        overflow: hidden;
+
+        box-shadow: 0 5px 20px rgba(0,0,0,0.10);
+
+        opacity: 0;
+
+        animation: cardEntry 0.8s ease forwards;
+
+        transition: transform 0.4s ease,
+                    box-shadow 0.4s ease;
+    }
+
+    .subject-card:nth-child(1) {
+        animation-delay: 0.2s;
+    }
+
+    .subject-card:nth-child(2) {
+        animation-delay: 0.4s;
+    }
+
+    .subject-card:nth-child(3) {
+        animation-delay: 0.6s;
+    }
+
+    .subject-card:nth-child(4) {
+        animation-delay: 0.8s;
+    }
+
+    .subject-card:nth-child(5) {
+        animation-delay: 1s;
+    }
+
+    @keyframes cardEntry {
+
+        from {
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+    }
+
+    .subject-card:hover {
+        transform: translateY(-8px);
+
+        box-shadow: 0 15px 30px rgba(0,0,0,0.18);
+    }
+
+    /* Subject heading */
+
+    .subject-header {
+        padding: 25px 15px;
+        text-align: center;
+
+        background: rgba(238, 231, 130, 0.75);
+    }
+
+    .subject-header h3 {
+        color: #263778;
+        font-size: 19px;
+        min-height: 25px;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    /* Buttons section */
+
+    .subject-actions {
+        background: rgba(255,255,255,0.95);
+
+        padding: 15px;
+
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+
+        gap: 10px;
+    }
+
+    /* Common button */
+
+    .action-btn {
+        min-width: 0;
+        height: 38px;
+
+        border: none;
+        border-radius: 10px;
+
+        color: white;
+        font-size: 13px;
+        font-weight: bold;
+
+        cursor: pointer;
+
+        transition: all 0.3s ease;
+    }
+
+    .action-btn:hover {
+        transform: scale(1.06);
+        filter: brightness(1.1);
+
+        box-shadow: 0 5px 12px rgba(0,0,0,0.2);
+    }
+
+    .action-btn:active {
+        transform: scale(0.95);
+    }
+
+    /* Individual buttons */
+
+    .notes {
+        background: #6243e2;
+    }
+
+    .textbook {
+        background: #f07824;
+    }
+
+    .lqa {
+        background: #2b4ce2;
+    }
+
+    .sqa {
+        background: #159b76;
+    }
+
+    /* Tablet */
+
+    @media (max-width: 900px) {
+
+        .subjects-container {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+    }
+
+    /* Mobile */
+
+    @media (max-width: 600px) {
+
+        body {
+            padding: 8px;
+        }
+
+        .table-wrapper {
+            padding: 12px;
+        }
+
+        .subjects-container {
+            grid-template-columns: 1fr;
+            padding: 5px;
+            gap: 18px;
+        }
+
+        .subject-actions {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .sun {
+            width: 65px;
+            height: 65px;
+        }
+
+    }
+
+    /* Respect reduced motion preferences */
+
+    @media (prefers-reduced-motion: reduce) {
+
+        *,
+        *::before,
+        *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+        }
+
+    }
+
+</style>
+
+</head>
+
+<body>
+
+<div class="total">
+
+    <!-- Animated Nature Background -->
+
+    <div class="nature-scene">
+
+        <div class="sun"></div>
+
+        <div class="cloud cloud1"></div>
+        <div class="cloud cloud2"></div>
+        <div class="cloud cloud3"></div>
+
+        <div class="hill hill1"></div>
+        <div class="hill hill2"></div>
+        <div class="hill hill3"></div>
+
+        <div class="butterfly">🦋</div>
+        <div class="butterfly butterfly2">🦋</div>
+
+    </div>
+
+
+    <!-- Main content -->
+
+    <div class="table-wrapper">
+
+        <!-- Page heading -->
+
+        <div class="page-title">
+
+            <button class="r1">All Subjects</button>
+
+            <button class="r2">Semester 1</button>
+
+        </div>
+
+
+        <!-- Subjects container -->
+
+        <div class="subjects-container">
+
+
+            <!-- Subject 1 -->
+
+            <div class="subject-card">
+
+                <div class="subject-header">
+                    <h3>Matrices and Calculus</h3>
+                </div>
+
+                <div class="subject-actions">
+
+                    <button class="action-btn notes" onclick="window.location='topicsem1.html'">Notes</button>
+                    <button class="action-btn textbook">Textbook</button>
+                    <button class="action-btn lqa">LQA</button>
+                    <button class="action-btn sqa">SQA</button>
+
+                </div>
+
+            </div>
+
+
+            <!-- Subject 2 -->
+
+            <div class="subject-card">
+
+                <div class="subject-header">
+                    <h3>Engineering Chemistry</h3>
+                </div>
+
+                <div class="subject-actions">
+
+                    <button class="action-btn notes">Notes</button>
+                    <button class="action-btn textbook">Textbook</button>
+                    <button class="action-btn lqa">LQA</button>
+                    <button class="action-btn sqa">SQA</button>
+
+                </div>
+
+            </div>
+
+
+            <!-- Subject 3 -->
+
+            <div class="subject-card">
+
+                <div class="subject-header">
+                    <h3>Programming for Problem Solving</h3>
+                </div>
+
+                <div class="subject-actions">
+
+                    <button class="action-btn notes">Notes</button>
+                    <button class="action-btn textbook">Textbook</button>
+                    <button class="action-btn lqa">LQA</button>
+                    <button class="action-btn sqa">SQA</button>
+
+                </div>
+
+            </div>
+
+
+            <!-- Subject 4 -->
+
+            <div class="subject-card">
+
+                <div class="subject-header">
+                    <h3>Basic Electrical Engineering</h3>
+                </div>
+
+                <div class="subject-actions">
+
+                    <button class="action-btn notes">Notes</button>
+                    <button class="action-btn textbook">Textbook</button>
+                    <button class="action-btn lqa">LQA</button>
+                    <button class="action-btn sqa">SQA</button>
+
+                </div>
+
+            </div>
+
+
+            <!-- Subject 5 -->
+
+            <div class="subject-card">
+
+                <div class="subject-header">
+                    <h3>Computer Aided Engineering Graphics</h3>
+                </div>
+
+                <div class="subject-actions">
+
+                    <button class="action-btn notes">Notes</button>
+                    <button class="action-btn textbook">Textbook</button>
+                    <button class="action-btn lqa">LQA</button>
+                    <button class="action-btn sqa">SQA</button>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

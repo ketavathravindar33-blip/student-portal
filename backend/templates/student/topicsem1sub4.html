@@ -1,0 +1,227 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Semester Study Materials</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+        }
+
+        .total {
+            margin: 10px;
+            padding: 10px;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            cursor: pointer;
+            border-radius: 10px;
+        }
+
+        .unit, .material {
+            display: none;
+            margin: 20px;
+            padding: 20px;
+            border: 1px solid black;
+            border-radius: 10px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="total">
+
+    <!-- UNIT BUTTONS -->
+
+    <button onclick="showUnit(1)">Unit 1</button>
+    <button onclick="showUnit(2)">Unit 2</button>
+    <button onclick="showUnit(3)">Unit 3</button>
+    <button onclick="showUnit(4)">Unit 4</button>
+    <button onclick="showUnit(5)">Unit 5</button>
+
+
+    <!-- UNIT 1 -->
+
+    <div class="unit" id="unit1">
+
+        <h2>Unit 1</h2>
+
+        <button onclick="showMaterial('unit1-saq')">SAQ</button>
+        <button onclick="showMaterial('unit1-lqa')">LQA</button>
+        <button onclick="showMaterial('unit1-notes')">Notes</button>
+
+        <div class="material" id="unit1-saq">
+            <h3>Unit 1 SAQ</h3>
+            <p>Paste all Unit 1 SAQ content here.</p>
+        </div>
+
+        <div class="material" id="unit1-lqa">
+            <h3>Unit 1 LQA</h3>
+            <p>Paste all Unit 1 LQA content here.</p>
+        </div>
+
+        <div class="material" id="unit1-notes">
+            <h3>Unit 1 Notes</h3>
+            <p>Paste all Unit 1 Notes here.</p>
+        </div>
+
+    </div>
+
+
+    <!-- UNIT 2 -->
+
+    <div class="unit" id="unit2">
+
+        <h2>Unit 2</h2>
+
+        <button onclick="showMaterial('unit2-saq')">SAQ</button>
+        <button onclick="showMaterial('unit2-lqa')">LQA</button>
+        <button onclick="showMaterial('unit2-notes')">Notes</button>
+
+        <div class="material" id="unit2-saq">
+            <h3>Unit 2 SAQ</h3>
+            <p>Paste Unit 2 SAQ content here.</p>
+        </div>
+
+        <div class="material" id="unit2-lqa">
+            <h3>Unit 2 LQA</h3>
+            <p>Paste Unit 2 LQA content here.</p>
+        </div>
+
+        <div class="material" id="unit2-notes">
+            <h3>Unit 2 Notes</h3>
+            <p>Paste Unit 2 Notes here.</p>
+        </div>
+
+    </div>
+
+
+    <!-- UNIT 3 -->
+
+    <div class="unit" id="unit3">
+
+        <h2>Unit 3</h2>
+
+        <button onclick="showMaterial('unit3-saq')">SAQ</button>
+        <button onclick="showMaterial('unit3-lqa')">LQA</button>
+        <button onclick="showMaterial('unit3-notes')">Notes</button>
+
+        <div class="material" id="unit3-saq">
+            <h3>Unit 3 SAQ</h3>
+            <p>Paste Unit 3 SAQ content here.</p>
+        </div>
+
+        <div class="material" id="unit3-lqa">
+            <h3>Unit 3 LQA</h3>
+            <p>Paste Unit 3 LQA content here.</p>
+        </div>
+
+        <div class="material" id="unit3-notes">
+            <h3>Unit 3 Notes</h3>
+            <p>Paste Unit 3 Notes here.</p>
+        </div>
+
+    </div>
+
+
+    <!-- UNIT 4 -->
+
+    <div class="unit" id="unit4">
+
+        <h2>Unit 4</h2>
+
+        <button onclick="showMaterial('unit4-saq')">SAQ</button>
+        <button onclick="showMaterial('unit4-lqa')">LQA</button>
+        <button onclick="showMaterial('unit4-notes')">Notes</button>
+
+        <div class="material" id="unit4-saq">
+            <h3>Unit 4 SAQ</h3>
+            <p>Paste Unit 4 SAQ content here.</p>
+        </div>
+
+        <div class="material" id="unit4-lqa">
+            <h3>Unit 4 LQA</h3>
+            <p>Paste Unit 4 LQA content here.</p>
+        </div>
+
+        <div class="material" id="unit4-notes">
+            <h3>Unit 4 Notes</h3>
+            <p>Paste Unit 4 Notes here.</p>
+        </div>
+
+    </div>
+
+
+    <!-- UNIT 5 -->
+
+    <div class="unit" id="unit5">
+
+        <h2>Unit 5</h2>
+
+        <button onclick="showMaterial('unit5-saq')">SAQ</button>
+        <button onclick="showMaterial('unit5-lqa')">LQA</button>
+        <button onclick="showMaterial('unit5-notes')">Notes</button>
+
+        <div class="material" id="unit5-saq">
+            <h3>Unit 5 SAQ</h3>
+            <p>Paste Unit 5 SAQ content here.</p>
+        </div>
+
+        <div class="material" id="unit5-lqa">
+            <h3>Unit 5 LQA</h3>
+            <p>Paste Unit 5 LQA content here.</p>
+        </div>
+
+        <div class="material" id="unit5-notes">
+            <h3>Unit 5 Notes</h3>
+            <p>Paste Unit 5 Notes here.</p>
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+    // Display selected unit
+
+    function showUnit(number) {
+
+        let units = document.querySelectorAll(".unit");
+
+        units.forEach(function(unit) {
+            unit.style.display = "none";
+        });
+
+        
+
+        document.getElementById("unit" + number).style.display = "block";
+
+    }
+
+
+    // Display selected category
+
+    function showMaterial(id) {
+
+        let materials = document.querySelectorAll(".material");
+
+        materials.forEach(function(material) {
+            material.style.display = "none";
+        });
+
+        document.getElementById(id).style.display = "block";
+
+    }
+
+</script>
+
+</body>
+</html>
