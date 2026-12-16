@@ -92,6 +92,34 @@ a {
 #message {
     margin-top: 15px;
 }
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: white;
+    padding: 30px;
+    width: 350px;
+    border-radius: 12px;
+}
+
+.modal-content input {
+   
+    width: 100%;
+    padding: 12px;
+    margin: 12px 0;
+}
+
+.close {
+    float: right;
+    cursor: pointer;
+    font-size: 24px;
+}
 
    </style>
 </head>      
@@ -134,13 +162,39 @@ a {
             Don't have an account?
             <a href="/register">Register here</a>
         </p>
+   
+        <a href="#" onclick="openForgotPassword(event)">Forgot Password?</a>
+
+        <div id="forgotModal" class="modal">
+            <form class="modal-content">
+
+               <span onclick="closeForgotPassword()" class="close">&times;</span>
+
+                <h2>Reset Password</h2>
+
+               <input type="email" id="resetEmail"
+                 placeholder="Enter your email">
+
+                <input type="password" id="newPassword"
+                placeholder="Enter new password">
+
+               <input type="password" id="confirmPassword"
+                placeholder="Confirm new password">
+
+               <button type="submit">Reset Password</button>
+
+             <p id="resetMessage"></p>
+
+            </form>
+        </div>
 
     </div>
 
    <script >
     const loginForm = document.getElementById("loginForm");
-
-loginForm.addEventListener("submit", async function (event) {
+    
+    
+    loginForm.addEventListener("submit", async function (event) {
 
     event.preventDefault();
 
@@ -223,9 +277,103 @@ loginForm.addEventListener("submit", async function (event) {
         message.style.color = "red";
 
     }
+    //forget password
+     
+
 
 });
+ 
+function openForgotPassword(event) {
+      
+    event.preventDefault();
+      
+       document.getElementById("forgotModal").style.display = "block";
+       const modalContent = document.querySelector(".modal-content");
+
+        modalContent.addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+            
+            const email = document.getElementById("resetEmail").value.trim();
+            const password = document.getElementById("newPassword").value;
+            const confirmPassword = document.getElementById("confirmPassword").value;
+            const message = document.getElementById("resetMessage");
+
+            if (password !== confirmPassword) {
+                message.textContent = "Passwords do not match!";
+                message.style.color = "red";
+                
+                return;
+            }
+
+            try {
+
+                // Get CSRF token
+                
+     
+                const csrfResponse = await fetch("/api/csrf", {
+                 credentials: "same-origin"
+                });
+
+                if (!csrfResponse.ok) {
+                 throw new Error("Unable to get CSRF token");
+                }
+
+                const csrfData = await csrfResponse.json();
+
+              
+               const response = await fetch("/api/forgot-password", {
+                    
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json",
+                        "X-CSRFToken": csrfData.csrf_token
+                    },
+
+                    credentials: "same-origin",
+
+                    body: JSON.stringify({
+                    
+                        email: email,
+                        password: password
+                    })
+
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+
+                    message.textContent = data.message || "Resetpassword successful!";
+                    message.style.color = "green";
+
+                    modalContent.reset();
+
+                } else {
+
+                    message.textContent = data.message || "Resetpassword failed!";
+                    message.style.color = "red";
+
+                }
+
+            } catch (error) {
+
+                console.error("Resetpassword error:", error);
+
+                message.textContent = "Unable to connect to server.";
+                message.style.color = "red";
+
+            }
+
+        });
+
+    }
+
+    function closeForgotPassword() {
+    document.getElementById("forgotModal").style.display = "none";
+    }
+    
    </script>
 </body>
 </html>
-
