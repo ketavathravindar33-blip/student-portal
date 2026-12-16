@@ -4,6 +4,9 @@ from flask_wtf.csrf import generate_csrf
 from functools import wraps
 
 from database import get_supabase_client
+import secrets
+import smtplib
+from email.message import EmailMessage
 
 auth_bp = Blueprint("auth", __name__)
 
@@ -213,3 +216,50 @@ def logout():
         "success": True,
         "message": "Logged out successfully"
     }), 200
+
+#forget password
+
+
+@auth_bp.route("/api/forgot-password", methods=["POST"])
+def forgot_password():
+     data = request.get_json(silent=True) or {}
+     email = data.get("email", "").strip().lower()
+     password = data.get("password", "")
+ 
+     if not email or not password:
+         return jsonify({
+             "message": "All fields are required"
+         }), 400
+ 
+     if len(password) < 8:
+         return jsonify({
+             "message": "Password must contain at least 8 characters"
+         }), 400
+ 
+     new_password_hash = generate_password_hash(password)
+ 
+     try:
+ 
+        supabase = get_supabase_client()
+
+        result = (
+        supabase.table("users")
+        .update({
+        "password_hash": new_password_hash
+        })
+        .eq("email", email)
+        .execute()
+        )
+ 
+        return jsonify({
+             "message": "Resetpassword successful"
+         }), 201
+ 
+     except Exception as e:
+ 
+         print("Resetpassword error:", e)
+ 
+         return jsonify({
+             "message": "Resetpassword failed"
+         }), 500
+ 
